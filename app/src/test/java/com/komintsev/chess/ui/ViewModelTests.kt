@@ -18,7 +18,12 @@ import com.komintsev.chess.domain.usecase.CalculateStatsUseCase
 import com.komintsev.chess.domain.usecase.FilterGamesUseCase
 import com.komintsev.chess.domain.usecase.SaveGameUseCase
 import com.komintsev.chess.domain.usecase.ValidateRegistrationUseCase
+import com.komintsev.chess.engine.BotLevel
+import com.komintsev.chess.engine.ChessBot
 import com.komintsev.chess.engine.GameStatus
+import com.komintsev.chess.ui.game.GameMode
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlin.random.Random
 import com.komintsev.chess.engine.Side
 import com.komintsev.chess.engine.Square
 import com.komintsev.chess.fakes.FakeGameRepository
@@ -206,6 +211,87 @@ class GameViewModelTest {
         vm.resign()
         assertTrue(vm.state.value.saveFailed)
         assertNull(vm.state.value.savedGameId)
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class GameVsBotViewModelTest {
+    @get:Rule val mainRule = MainDispatcherRule()
+
+    private val games = FakeGameRepository()
+    private val session = FakeSessionRepository(USER)
+    private fun vm(botDispatcher: kotlinx.coroutines.CoroutineDispatcher = mainRule.dispatcher) = GameViewModel(
+        FakeSettingsRepository(), SaveGameUseCase(games, session) { 42L },
+        botName = "Bot", bot = ChessBot(Random(5)), botDispatcher = botDispatcher
+    ).also { it.setMode(GameMode.VS_BOT) }
+    private fun GameViewModel.click(vararg names: String) = names.forEach { onSquareClicked(Square.parse(it)) }
+
+    @Test
+    fun botMode_setsBotName_andBotRepliesWithLegalMove() {
+        val vm = vm()
+        assertEquals("Bot", vm.state.value.blackName)
+        vm.click("e2", "e4")
+        val s = vm.state.value
+        assertEquals(2, s.moves.size) // ход человека + ответ бота
+        assertEquals(Side.WHITE, s.position.sideToMove)
+        assertFalse(s.botThinking)
+    }
+
+    @Test
+    fun whileBotThinks_inputIsBlocked_thenMoveIsApplied() {
+        val botDispatcher = StandardTestDispatcher()
+        val vm = vm(botDispatcher)
+        vm.click("e2", "e4")
+        assertTrue(vm.state.value.botThinking)
+        vm.click("d2", "d4") // ход бота — ввод игнорируется
+        vm.resign()
+        vm.agreeDraw()
+        assertEquals(1, vm.state.value.moves.size)
+        assertFalse(vm.state.value.isGameOver)
+
+        botDispatcher.scheduler.advanceUntilIdle()
+        assertFalse(vm.state.value.botThinking)
+        assertEquals(2, vm.state.value.moves.size)
+    }
+
+    @Test
+    fun newGame_whileBotThinks_discardsBotMove_andKeepsMode() {
+        val botDispatcher = StandardTestDispatcher()
+        val vm = vm(botDispatcher)
+        vm.setBotLevel(BotLevel.EASY)
+        vm.click("e2", "e4")
+        vm.newGame()
+        botDispatcher.scheduler.advanceUntilIdle()
+        val s = vm.state.value
+        assertTrue(s.moves.isEmpty())
+        assertFalse(s.botThinking)
+        assertEquals(GameMode.VS_BOT, s.mode)
+        assertEquals(BotLevel.EASY, s.botLevel)
+    }
+
+    @Test
+    fun modeCanBeChangedOnlyBeforeFirstMove() {
+        val vm = vm()
+        vm.click("e2", "e4")
+        vm.setMode(GameMode.TWO_PLAYERS)
+        assertEquals(GameMode.VS_BOT, vm.state.value.mode)
+        vm.newGame()
+        vm.setMode(GameMode.TWO_PLAYERS)
+        assertEquals(GameMode.TWO_PLAYERS, vm.state.value.mode)
+        assertEquals("Соперник", vm.state.value.blackName)
+    }
+
+    @Test
+    fun gameVsBot_isSavedWithBotAsOpponent() {
+        val vm = vm()
+        vm.click("e2", "e4")
+        vm.resign()
+        val saved = games.games.value.single()
+        assertEquals("Bot", saved.blackPlayer)
+        assertEquals("Денис", saved.whitePlayer)
+        assertEquals(GameResult.BLACK_WIN, saved.result)
+        assertEquals(EndReason.RESIGNATION, saved.endReason)
+        assertEquals(2, saved.moves.size)
     }
 }
 

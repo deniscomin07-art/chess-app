@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import com.komintsev.chess.R
 import com.komintsev.chess.databinding.ActivityMainBinding
+import com.komintsev.chess.engine.BotLevel
 import com.komintsev.chess.engine.GameStatus
 import com.komintsev.chess.engine.Side
 import com.komintsev.chess.ui.author.AuthorActivity
@@ -18,7 +19,7 @@ import com.komintsev.chess.ui.common.reasonText
 import com.komintsev.chess.ui.common.resultText
 import com.komintsev.chess.ui.history.HistoryActivity
 
-/** Экран игры: партия двух игроков на одном устройстве. */
+/** Экран игры: партия двух игроков на одном устройстве или игра против бота. */
 class MainActivity : AppCompatActivity() {
 
     // [Требование 1] ViewBinding через backing property: _binding обнуляется в onDestroy
@@ -63,6 +64,13 @@ class MainActivity : AppCompatActivity() {
         binding.buttonNewGame.setOnClickListener { viewModel.newGame() }
         binding.buttonResign.setOnClickListener { viewModel.resign() }
         binding.buttonDraw.setOnClickListener { viewModel.agreeDraw() }
+        // Режим игры и уровень бота. Повторный вызов с тем же значением (при перерисовке) ничего не меняет
+        binding.chipGroupMode.setOnCheckedStateChangeListener { _, ids ->
+            viewModel.setMode(if (ids.contains(R.id.chipModeBot)) GameMode.VS_BOT else GameMode.TWO_PLAYERS)
+        }
+        binding.chipGroupLevel.setOnCheckedStateChangeListener { _, ids ->
+            viewModel.setBotLevel(if (ids.contains(R.id.chipLevelEasy)) BotLevel.EASY else BotLevel.MEDIUM)
+        }
         binding.buttonOpenHistory.setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -100,6 +108,7 @@ class MainActivity : AppCompatActivity() {
         binding.textMoveCounter.text = getString(R.string.move_counter_format, state.moves.size)
 
         renderStatus(state)
+        renderMode(state)
 
         // [Требование 3] isVisible: кнопки «Сдаться/Ничья» — пока идёт партия, панель итога — после
         binding.layoutGameActions.isVisible = !state.isGameOver
@@ -114,6 +123,21 @@ class MainActivity : AppCompatActivity() {
         binding.buttonOpenHistory.isVisible = state.savedGameId != null
     }
 
+    /** Панель выбора режима: уровень виден только против бота; пока бот думает — кнопки и выбор блокируются. */
+    private fun renderMode(state: GameUiState) {
+        val bot = state.mode == GameMode.VS_BOT
+        binding.chipGroupMode.check(if (bot) R.id.chipModeBot else R.id.chipModeTwo)
+        binding.chipGroupLevel.check(if (state.botLevel == BotLevel.EASY) R.id.chipLevelEasy else R.id.chipLevelMedium)
+        binding.layoutBotLevel.isVisible = bot
+        // Режим меняется только до первого хода
+        val canChangeMode = state.moves.isEmpty() && !state.botThinking
+        binding.chipModeTwo.isEnabled = canChangeMode
+        binding.chipModeBot.isEnabled = canChangeMode
+        // Пока думает бот, ввод заблокирован и в кнопках
+        binding.buttonResign.isEnabled = !state.botThinking
+        binding.buttonDraw.isEnabled = !state.botThinking
+    }
+
     /** Строка статуса: меняем текст, цвет текста и фон панели в зависимости от ситуации. */
     private fun renderStatus(state: GameUiState) {
         val white = state.position.sideToMove == Side.WHITE
@@ -125,6 +149,7 @@ class MainActivity : AppCompatActivity() {
             outcome != null && state.status == GameStatus.DRAW_INSUFFICIENT_MATERIAL -> R.string.draw_insufficient
             outcome != null && state.status == GameStatus.DRAW_FIFTY_MOVES -> R.string.draw_fifty
             outcome != null -> R.string.game_over_title
+            state.botThinking -> R.string.bot_thinking
             state.status == GameStatus.CHECK -> if (white) R.string.check_white else R.string.check_black
             else -> if (white) R.string.turn_white else R.string.turn_black
         }

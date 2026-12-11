@@ -131,6 +131,29 @@ class ScreenshotTest {
         }
     }
 
+    /** Игра против бота: выбран режим и уровень, человек сходил e2–e4, бот ответил (ход считается в фоне). */
+    @Test
+    fun gameVsBot() {
+        shot(MainActivity::class.java, "20_game_vs_bot") {
+            it.click(R.id.chipModeBot)
+            it.click(R.id.chipLevelMedium)
+            it.play("e2e4")
+            // Бот думает на Dispatchers.Default — ждём, пока его ход появится на доске
+            val counter = it.findViewById<android.widget.TextView>(R.id.textMoveCounter)
+            var tries = 0
+            while (!counter.text.endsWith("2") && tries++ < 100) {
+                Thread.sleep(50)
+                idle()
+            }
+            check(counter.text.endsWith("2")) { "бот не ответил: ${counter.text}" }
+            // Прокручиваем вниз, чтобы на скриншоте была панель выбора режима
+            it.findViewById<View>(R.id.panelMode).requestRectangleOnScreen(
+                android.graphics.Rect(0, 0, 10, it.findViewById<View>(R.id.panelMode).height)
+            )
+            idle()
+        }
+    }
+
     @Test
     fun history() = shot(HistoryActivity::class.java, "07_history")
 

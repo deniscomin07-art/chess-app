@@ -208,4 +208,14 @@
     <string name="button_save">Сохранить</string>
     <string name="cd_add_game">Добавить партию вручную</string>
     <string name="cd_edit_game">Редактировать партию</string>
+    <!-- Режим игры и бот -->
+    <string name="mode_title">Режим игры</string>
+    <string name="mode_two_players">Два игрока</string>
+    <string name="mode_vs_bot">Против бота</string>
+    <string name="bot_level_title">Уровень бота</string>
+    <string name="bot_level_easy">Лёгкий</string>
+    <string name="bot_level_medium">Средний</string>
+    <string name="bot_name">Бот</string>
+    <string name="bot_thinking">Бот думает…</string>
+    <string name="mode_hint">Режим можно выбрать до первого хода. В игре против бота вы играете белыми.</string>
 </resources>
