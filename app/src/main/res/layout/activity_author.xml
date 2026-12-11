@@ -22,7 +22,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Аватар (векторная заглушка avatar.xml; легко заменить на фото) -->
+        <!-- Фото автора (drawable-nodpi/avatar.jpg), обрезается по кругу в коде AuthorActivity -->
         <ImageView
             android:id="@+id/imageAvatar"
             style="@style/Widget.Chess.Avatar"
