@@ -171,7 +171,7 @@ app/
     │   └── res/
     │       ├── layout/        # activity_*.xml, item_*.xml
     │       ├── layout-land/   # альбомные макеты: игра, задача дня, история
-    │       ├── drawable/      # shape_*.xml (ShapeDrawable), bg_*.xml (selector), ic_*.xml (вектор), avatar.xml
+    │       ├── drawable/      # shape_*.xml (ShapeDrawable), bg_*.xml (selector), ic_*.xml (вектор); drawable-nodpi/avatar.jpg — фото автора
     │       ├── values/        # strings.xml, styles.xml, colors.xml, themes.xml
     │       ├── values-night/  # colors.xml, themes.xml — тёмная тема
     │       └── values-v35/    # themes.xml — отключение edge-to-edge на Android 15
@@ -235,7 +235,7 @@ apk/chess-debug.apk            # готовый debug-APK
 | 2 | ConstraintLayout и LinearLayout | Все `res/layout/activity_*.xml` построены на ConstraintLayout с вложенными LinearLayout. Доска — вертикальный LinearLayout из 8 горизонтальных (`item_board_row.xml`, `item_square.xml`, `ui/common/ChessBoardBinder.kt`) |
 | 3 | Динамический UI через `setOnClickListener` | Смена текста: статус «Ход белых/Шах!/Мат!», текст кнопок «Войти/Зарегистрироваться», «Показать/Скрыть подсказку». Смена цвета: подсветка клеток, цвет статуса и фона панели, бейджи результатов, обратная связь в задаче. `isVisible`: поле «Повторите пароль», панель окончания партии, панель подсказки, пустое состояние истории, загрузка/ошибка/содержимое задачи, выбор времени напоминания. Файлы: `MainActivity.kt`, `AuthActivity.kt`, `HistoryActivity.kt`, `PuzzleActivity.kt`, `SettingsActivity.kt`, `GameDetailsActivity.kt` |
 | 4 | Собственные ShapeDrawable | `res/drawable/shape_*.xml` (29 файлов: клетки, рамка доски, подсветки, панели статуса, карточки, бейджи, кнопки primary/secondary/danger/disabled, ходы, аватар) и selector'ы `bg_*.xml` |
-| 5 | Векторные иконки | `res/drawable/ic_*.xml` (26 иконок: info, arrow_back, restart, play, history, puzzle, settings, logout, person, chevron, first/last, delete, save, search, sort-arrow, flag, schedule, error, notifications, dark_mode, lightbulb, king, launcher…), `avatar.xml` |
+| 5 | Векторные иконки | `res/drawable/ic_*.xml` (26 иконок: info, arrow_back, restart, play, history, puzzle, settings, logout, person, chevron, first/last, delete, save, search, sort-arrow, flag, schedule, error, notifications, dark_mode, lightbulb, king, launcher…) |
 | 6 | Стили и строки | `res/values/styles.xml` — все повторяющиеся атрибуты (тексты, кнопки, панели, карточки, поля ввода, чипы, переключатели, доска). `res/values/strings.xml` — **все** тексты, включая ошибки, форматы и символы фигур; в layout и Kotlin нет захардкоженного текста |
 | 7 | Кастомная тема | `res/values/themes.xml` (Material3 DayNight, свои цвета, `android:statusBarColor`, `android:navigationBarColor`), `res/values-night/themes.xml` и `values-night/colors.xml` (тёмная тема), `res/values-v35/themes.xml` (чтобы цвет StatusBar работал на Android 15) |
 | 8 | Кнопка «i» и явный Intent | `activity_menu.xml` и `activity_main.xml` (`buttonAuthor`, правый верхний угол); `MenuActivity.kt` / `MainActivity.kt`: `startActivity(Intent(this, AuthorActivity::class.java))` |
@@ -255,9 +255,10 @@ apk/chess-debug.apk            # готовый debug-APK
 
 ## 10. Как заменить аватар
 
-Положите фотографию в `app/src/main/res/drawable/` под именем `avatar.jpg` (или `avatar.png`)
-и **удалите** файл-заглушку `avatar.xml`, иначе будет конфликт имён ресурсов. Разметку менять не нужно
-(`android:src="@drawable/avatar"`), фото автоматически обрежется по кругу.
+Фото автора лежит в `app/src/main/res/drawable-nodpi/avatar.jpg` (квадратное, 512×512). Чтобы заменить его,
+положите другую квадратную фотографию туда же под тем же именем `avatar.jpg` (или удалите её и добавьте
+`avatar.png`). Не храните два файла с одним именем в `drawable/` и `drawable-nodpi/`, иначе будет конфликт имён ресурсов.
+Разметку менять не нужно (`android:src="@drawable/avatar"`), фото автоматически обрежется по кругу.
 
 ФИО руководителя хранится в `res/values/strings.xml` в строке `supervisor_name`.
 
