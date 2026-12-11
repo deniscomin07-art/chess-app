@@ -13,6 +13,7 @@ import com.komintsev.chess.domain.model.ResultFilter
 import com.komintsev.chess.domain.model.SortOrder
 import com.komintsev.chess.ui.common.collectOnStarted
 import com.komintsev.chess.ui.details.GameDetailsActivity
+import com.komintsev.chess.ui.edit.GameEditActivity
 
 /** История партий текущего пользователя. */
 class HistoryActivity : AppCompatActivity() {
@@ -39,6 +40,8 @@ class HistoryActivity : AppCompatActivity() {
         binding.recyclerGames.adapter = adapter
 
         binding.buttonBack.setOnClickListener { finish() }
+        // Create: ручное добавление партии (явный Intent без id — режим добавления)
+        binding.fabAdd.setOnClickListener { startActivity(Intent(this, GameEditActivity::class.java)) }
         binding.editSearch.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
 
         // Чипы фильтра по результату

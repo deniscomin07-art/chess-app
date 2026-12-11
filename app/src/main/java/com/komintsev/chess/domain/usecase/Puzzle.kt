@@ -24,7 +24,7 @@ class BuildPuzzlePositionUseCase {
         for (san in sanMoves) {
             val move = position.parseSan(san)
             if (move == null) {
-                val fen = puzzle.fen ?: throw IllegalStateException("Не удалось разобрать ход $san")
+                val fen = puzzle.fen ?: throw IllegalStateException("Cannot parse SAN move: $san")
                 return PuzzleStart(Position.fromFen(fen), null)
             }
             position = position.makeMove(move)

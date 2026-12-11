@@ -1,5 +1,6 @@
 package com.komintsev.chess.ui.details
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -18,6 +19,7 @@ import com.komintsev.chess.ui.common.reasonText
 import com.komintsev.chess.ui.common.resultBadgeBackground
 import com.komintsev.chess.ui.common.resultBadgeTextColor
 import com.komintsev.chess.ui.common.resultText
+import com.komintsev.chess.ui.edit.GameEditActivity
 
 /** Детали партии: информация, реплей на маленькой доске, заметка, удаление. */
 class GameDetailsActivity : AppCompatActivity() {
@@ -33,6 +35,8 @@ class GameDetailsActivity : AppCompatActivity() {
 
     /** Поля заметки заполняем один раз, чтобы не затирать ввод пользователя. */
     private var noteFilled = false
+    private var shownTitle: String? = null
+    private var shownNote: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +60,13 @@ class GameDetailsActivity : AppCompatActivity() {
             )
         }
         binding.buttonDelete.setOnClickListener { confirmDelete() }
+        // Update: полное редактирование партии на отдельном экране; после возврата данные обновятся из Flow
+        binding.buttonEdit.setOnClickListener {
+            startActivity(
+                Intent(this, GameEditActivity::class.java)
+                    .putExtra(GameEditActivity.EXTRA_GAME_ID, viewModel.state.value.game?.id ?: return@setOnClickListener)
+            )
+        }
 
         collectOnStarted(viewModel.state) { render(it) }
         collectOnStarted(viewModel.events) { event ->
@@ -108,9 +119,12 @@ class GameDetailsActivity : AppCompatActivity() {
         if (state.ply > 0) binding.recyclerMoves.scrollToPosition(state.ply - 1)
         binding.textNoMoves.isVisible = replay.san.isEmpty()
 
-        if (!noteFilled) {
-            binding.editTitle.setText(game.title)
-            binding.editNote.setText(game.note)
+        // Заполняем поля заметки один раз или когда партию изменили на экране редактирования
+        if (!noteFilled || shownTitle != game.title || shownNote != game.note) {
+            if (!noteFilled || binding.editTitle.text?.toString() == shownTitle) binding.editTitle.setText(game.title)
+            if (!noteFilled || binding.editNote.text?.toString() == shownNote) binding.editNote.setText(game.note)
+            shownTitle = game.title
+            shownNote = game.note
             noteFilled = true
         }
     }

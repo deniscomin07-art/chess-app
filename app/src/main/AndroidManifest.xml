@@ -6,6 +6,8 @@
     <!-- Уведомления (на Android 13+ запрашивается во время работы, см. SettingsActivity) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Ориентация экрана не фиксируется: для доски есть альбомные макеты (res/layout-land),
+         остальные экраны прокручиваются (ScrollView). Состояние переживает поворот благодаря ViewModel. -->
     <!-- android:name=".ChessApp" — собственный Application, в нём создаётся DI-контейнер -->
     <application
         android:name=".ChessApp"
@@ -18,8 +20,7 @@
         <!-- Стартовый экран: вход / регистрация -->
         <activity
             android:name=".ui.auth.AuthActivity"
-            android:exported="true"
-            android:screenOrientation="portrait">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -28,42 +29,41 @@
 
         <activity
             android:name=".ui.menu.MenuActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
         <!-- Игра (основной функционал) -->
         <activity
             android:name=".ui.game.MainActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
         <activity
             android:name=".ui.history.HistoryActivity"
+            android:exported="false" />
+
+        <!-- Добавление / редактирование партии -->
+        <activity
+            android:name=".ui.edit.GameEditActivity"
             android:exported="false"
-            android:screenOrientation="portrait" />
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.details.GameDetailsActivity"
             android:exported="false"
-            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.puzzle.PuzzleActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
         <activity
             android:name=".ui.settings.SettingsActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+            android:exported="false" />
 
         <!-- [Требование 9] Экран автора зарегистрирован внутри <application> -->
         <activity
             android:name=".ui.author.AuthorActivity"
             android:exported="false"
-            android:label="@string/author_title"
-            android:screenOrientation="portrait" />
+            android:label="@string/author_title" />
     </application>
 
 </manifest>

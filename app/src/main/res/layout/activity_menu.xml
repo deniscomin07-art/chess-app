@@ -1,120 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Главное меню: ConstraintLayout + вертикальный LinearLayout с пунктами -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Главное меню: ConstraintLayout + вертикальный LinearLayout с пунктами 
+     Обёрнут в ScrollView, чтобы экран полностью помещался и в альбомной ориентации. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
-    <!-- [Требование 8] Кнопка «i» в правом верхнем углу -> AuthorActivity -->
-    <ImageButton
-        android:id="@+id/buttonAuthor"
-        style="@style/Widget.Chess.IconButton"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="@string/cd_author_button"
-        android:src="@drawable/ic_info"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen.Wide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <ImageView
-        android:id="@+id/imageLogo"
-        android:layout_width="88dp"
-        android:layout_height="88dp"
-        android:layout_marginTop="8dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_chess_king"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/buttonAuthor"
-        app:tint="@color/chess_primary" />
+        <!-- [Требование 8] Кнопка «i» в правом верхнем углу -> AuthorActivity -->
+        <ImageButton
+            android:id="@+id/buttonAuthor"
+            style="@style/Widget.Chess.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_author_button"
+            android:src="@drawable/ic_info"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <TextView
-        android:id="@+id/textGreeting"
-        style="@style/Text.Chess.Title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageLogo" />
+        <ImageView
+            style="@style/Widget.Chess.Decor"
+            android:id="@+id/imageLogo"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/ic_chess_king"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttonAuthor"
+            app:tint="@color/chess_primary" />
 
-    <TextView
-        android:id="@+id/textMenuSubtitle"
-        style="@style/Text.Chess.Caption"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/menu_subtitle"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textGreeting" />
+        <TextView
+            android:id="@+id/textGreeting"
+            style="@style/Text.Chess.Title.Center"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imageLogo" />
 
-    <TextView
-        android:id="@+id/textGuestNote"
-        style="@style/Text.Chess.Caption"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="@string/menu_guest_note"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textMenuSubtitle" />
+        <TextView
+            android:id="@+id/textMenuSubtitle"
+            style="@style/Text.Chess.Caption.Center"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/menu_subtitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textGreeting" />
 
-    <LinearLayout
-        android:id="@+id/layoutMenu"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textGuestNote">
+        <TextView
+            android:id="@+id/textGuestNote"
+            style="@style/Text.Chess.Caption.Center"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/menu_guest_note"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textMenuSubtitle" />
+
+        <LinearLayout
+            android:id="@+id/layoutMenu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textGuestNote">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonNewGame"
+                style="@style/Widget.Chess.Button.Menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_play"
+                android:text="@string/button_menu_new_game" />        <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonHistory"
+                style="@style/Widget.Chess.Button.Menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_history"
+                android:text="@string/button_menu_history" />        <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonPuzzle"
+                style="@style/Widget.Chess.Button.Menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_puzzle"
+                android:text="@string/button_menu_puzzle" />        <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonSettings"
+                style="@style/Widget.Chess.Button.Menu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawableStart="@drawable/ic_settings"
+                android:text="@string/button_menu_settings" />
+        </LinearLayout>
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/buttonNewGame"
-            style="@style/Widget.Chess.Button.Menu"
-            android:layout_width="match_parent"
+            android:id="@+id/buttonLogout"
+            style="@style/Widget.Chess.Button.Link"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_play"
-            android:text="@string/button_menu_new_game" />        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/buttonHistory"
-            style="@style/Widget.Chess.Button.Menu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_history"
-            android:text="@string/button_menu_history" />        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/buttonPuzzle"
-            style="@style/Widget.Chess.Button.Menu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_puzzle"
-            android:text="@string/button_menu_puzzle" />        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/buttonSettings"
-            style="@style/Widget.Chess.Button.Menu"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawableStart="@drawable/ic_settings"
-            android:text="@string/button_menu_settings" />
-    </LinearLayout>
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/buttonLogout"
-        style="@style/Widget.Chess.Button.Link"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:drawableStart="@drawable/ic_logout"
-        android:drawablePadding="8dp"
-        android:drawableTint="@color/chess_primary"
-        android:text="@string/button_logout"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+            android:drawableStart="@drawable/ic_logout"
+            android:text="@string/button_logout"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

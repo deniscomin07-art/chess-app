@@ -2,14 +2,14 @@
 <!-- Настройки и профиль: ScrollView -> ConstraintLayout -> карточки (LinearLayout) -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:layout_height="wrap_content">
 
         <ImageButton
             android:id="@+id/buttonBack"
@@ -50,12 +50,10 @@
                 android:orientation="vertical">
 
                 <TextView
-                    style="@style/Text.Chess.Subtitle"
+                    style="@style/Text.Chess.Subtitle.Section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawablePadding="8dp"
                     app:drawableStartCompat="@drawable/ic_person"
-                    app:drawableTint="@color/chess_primary"
                     android:text="@string/profile_title" />
 
                 <TextView
@@ -103,12 +101,11 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editWhiteName"
-                        style="@style/Widget.Chess.EditText"
+                        style="@style/Widget.Chess.EditText.SingleLine"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textPersonName|textCapWords"
-                        android:maxLength="30"
-                        android:maxLines="1" />
+                        android:maxLength="30" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -120,12 +117,11 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/editBlackName"
-                        style="@style/Widget.Chess.EditText"
+                        style="@style/Widget.Chess.EditText.SingleLine"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textPersonName|textCapWords"
-                        android:maxLength="30"
-                        android:maxLines="1" />
+                        android:maxLength="30" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -134,7 +130,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/ic_save"
-                    android:drawableTint="@color/chess_on_primary"
                     android:text="@string/button_save_names" />
             </LinearLayout>
 
@@ -158,9 +153,7 @@
                     style="@style/Widget.Chess.Switch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawablePadding="12dp"
                     app:drawableStartCompat="@drawable/ic_dark_mode"
-                    app:drawableTint="@color/chess_primary"
                     android:text="@string/settings_dark_theme" />
             </LinearLayout>
 
@@ -184,9 +177,7 @@
                     style="@style/Widget.Chess.Switch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawablePadding="12dp"
                     app:drawableStartCompat="@drawable/ic_notifications"
-                    app:drawableTint="@color/chess_primary"
                     android:text="@string/settings_reminder" />
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -196,7 +187,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:drawableStart="@drawable/ic_schedule"
-                    android:drawableTint="@color/chess_primary"
                     android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>

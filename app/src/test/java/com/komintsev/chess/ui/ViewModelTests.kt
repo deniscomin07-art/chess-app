@@ -33,6 +33,11 @@ import com.komintsev.chess.ui.auth.AuthViewModel
 import com.komintsev.chess.ui.details.DetailsEvent
 import com.komintsev.chess.ui.details.GameDetailsActivity
 import com.komintsev.chess.ui.details.GameDetailsViewModel
+import com.komintsev.chess.ui.edit.GameEditActivity
+import com.komintsev.chess.ui.edit.GameEditEvent
+import com.komintsev.chess.ui.edit.GameEditViewModel
+import com.komintsev.chess.domain.usecase.GameFormError
+import com.komintsev.chess.domain.usecase.ValidateGameFormUseCase
 import com.komintsev.chess.ui.game.GameViewModel
 import com.komintsev.chess.ui.history.HistoryViewModel
 import com.komintsev.chess.ui.menu.MenuViewModel
@@ -293,6 +298,17 @@ class GameDetailsViewModelTest {
     }
 
     @Test
+    fun editedElsewhere_detailsRefreshAutomatically_keepingPly() {
+        val vm = vm()
+        vm.goTo(1)
+        // Партию изменили на экране редактирования — Flow из репозитория присылает новую версию
+        repo.games.value = repo.games.value.map { it.copy(whitePlayer = "Пётр", title = "Новая") }
+        assertEquals("Пётр", vm.state.value.game?.whitePlayer)
+        assertEquals("Новая", vm.state.value.game?.title)
+        assertEquals(1, vm.state.value.ply) // реплей не сбросился
+    }
+
+    @Test
     fun unknownId_sendsNotFound() = runTest(mainRule.dispatcher) {
         val vm = vm(id = 12345)
         assertEquals(DetailsEvent.NOT_FOUND, vm.events.first())
@@ -395,5 +411,57 @@ class SettingsViewModelTest {
         assertEquals("Денис", settings.current.whiteName) // пустое имя не сохраняется
         vm.savePlayerNames("Маша", "Олег")
         assertEquals("Маша", vm.state.value.settings.whiteName)
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class GameEditViewModelTest {
+    @get:Rule val mainRule = MainDispatcherRule()
+
+    private val repo = FakeGameRepository(listOf(game(5, "denis", "Иван", GameResult.WHITE_WIN, 100, 2)))
+    private val session = FakeSessionRepository(USER)
+
+    private fun vm(id: Long? = null) = GameEditViewModel(
+        SavedStateHandle(if (id != null) mapOf(GameEditActivity.EXTRA_GAME_ID to id) else emptyMap()),
+        repo, session, FakeSettingsRepository(), ValidateGameFormUseCase(), clock = { 777L }
+    )
+
+    @Test
+    fun addMode_prefillsNamesFromSettings_andSavesNewGame() = runTest(mainRule.dispatcher) {
+        val vm = vm()
+        assertFalse(vm.state.value.isEdit)
+        assertEquals("Денис", vm.state.value.initial?.whitePlayer)
+        vm.save("Денис", "Аня", GameResult.BLACK_WIN, EndReason.RESIGNATION, "Блиц", "", "1. e4 e5")
+        assertEquals(GameEditEvent.ADDED, vm.events.first())
+        val added = repo.games.value.last()
+        assertEquals(USER.userId, added.ownerUserId)
+        assertEquals(listOf("e2e4", "e7e5"), added.moves)
+        assertEquals(777L, added.playedAt)
+        assertEquals("Блиц", added.title)
+    }
+
+    @Test
+    fun invalidForm_showsErrors_andDoesNotSave() {
+        val vm = vm()
+        vm.save("", "Аня", GameResult.DRAW, EndReason.CHECKMATE, "", "", "1. e5")
+        val v = vm.state.value.validation
+        assertEquals(GameFormError.EMPTY, v.whiteError)
+        assertEquals(GameFormError.REASON_MISMATCH, v.reasonError)
+        assertEquals(1, v.movesError?.index)
+        assertEquals(1, repo.games.value.size)
+    }
+
+    @Test
+    fun editMode_loadsGame_andUpdatesWithoutChangingMoves() = runTest(mainRule.dispatcher) {
+        val vm = vm(5)
+        assertTrue(vm.state.value.isEdit)
+        assertEquals("Иван", vm.state.value.initial?.blackPlayer)
+        vm.save(" Пётр ", "Иван", GameResult.DRAW, EndReason.AGREEMENT, "Турнир", "Заметка", "мусор")
+        assertEquals(GameEditEvent.UPDATED, vm.events.first())
+        val updated = repo.games.value.single()
+        assertEquals("Пётр", updated.whitePlayer)
+        assertEquals(GameResult.DRAW, updated.result)
+        assertEquals(2, updated.moves.size) // ходы при редактировании не меняются
+        assertEquals(100L, updated.playedAt)
     }
 }

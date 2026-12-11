@@ -43,6 +43,13 @@ android {
         viewBinding = true
     }
 
+    testOptions {
+        unitTests {
+            // Robolectric (тесты-скриншоты) должен видеть ресурсы приложения
+            isIncludeAndroidResources = true
+        }
+    }
+
     lint {
         // Предупреждения о более новых версиях библиотек не считаем ошибками
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
@@ -88,9 +95,31 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    // Только для тестов-скриншотов (в APK не попадают): Robolectric рисует экраны на JVM, Roborazzi сохраняет PNG
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.androidx.test.ext.junit)
 
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.kotlinx.coroutines.test)
+}
+
+// Тесты-скриншоты (пакет com.komintsev.chess.screenshots) медленные, поэтому по умолчанию не запускаются.
+// Обычный запуск:      ./gradlew testDebugUnitTest
+// Снять скриншоты:     ./gradlew testDebugUnitTest -Pscreenshots   (PNG -> docs/screenshots/)
+tasks.withType<Test>().configureEach {
+    if (project.hasProperty("screenshots")) {
+        filter { includeTestsMatching("com.komintsev.chess.screenshots.*") }
+        systemProperty("roborazzi.test.record", "true")
+        // Каталог для PNG (относительно модуля app)
+        systemProperty("chess.screenshots.dir", rootProject.file("docs/screenshots").absolutePath)
+        // Скриншоты всегда пересоздаются заново
+        outputs.upToDateWhen { false }
+    } else {
+        exclude("**/screenshots/**")
+    }
+    maxHeapSize = "2g"
 }

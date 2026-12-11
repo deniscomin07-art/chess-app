@@ -72,6 +72,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         binding.buttonReminderTime.setOnClickListener { showTimePicker() }
+        (supportFragmentManager.findFragmentByTag(TIME_PICKER_TAG) as? MaterialTimePicker)?.let(::attachPickerListener)
 
         collectOnStarted(viewModel.state) { render(it) }
         collectOnStarted(viewModel.events) { event ->
@@ -91,8 +92,13 @@ class SettingsActivity : AppCompatActivity() {
             .setMinute(s.reminderMinute)
             .setTitleText(R.string.settings_pick_time)
             .build()
-        picker.addOnPositiveButtonClickListener { viewModel.setReminderTime(picker.hour, picker.minute) }
+        attachPickerListener(picker)
         picker.show(supportFragmentManager, TIME_PICKER_TAG)
+    }
+
+    /** Слушатель не сохраняется при повороте экрана, поэтому подключаем его заново (см. onCreate). */
+    private fun attachPickerListener(picker: MaterialTimePicker) {
+        picker.addOnPositiveButtonClickListener { viewModel.setReminderTime(picker.hour, picker.minute) }
     }
 
     private fun render(state: SettingsUiState) {

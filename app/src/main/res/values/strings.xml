@@ -191,4 +191,21 @@
     <string name="notification_channel_description">Ежедневное напоминание о задаче дня</string>
     <string name="notification_title">Задача дня ждёт!</string>
     <string name="notification_text">Решите сегодняшнюю шахматную задачу с Lichess</string>
+    <!-- Экран добавления / редактирования партии -->
+    <string name="edit_title_add">Новая партия</string>
+    <string name="edit_title_edit">Редактирование</string>
+    <string name="edit_players_title">Игроки</string>
+    <string name="edit_result_title">Результат</string>
+    <string name="edit_reason_title">Причина окончания</string>
+    <string name="edit_reason_other">другое</string>
+    <string name="edit_moves_title">Ходы (необязательно)</string>
+    <string name="hint_moves">Например: 1. e4 e5 2. Nf3 Nc6</string>
+    <string name="edit_moves_help">Запись ходов в алгебраической нотации (SAN). Каждый ход проверяется шахматным движком.</string>
+    <string name="edit_error_reason">Причина не соответствует результату: мат и сдача — только при победе, пат и соглашение — только при ничьей</string>
+    <string name="edit_error_name_long">Имя должно быть не длиннее %1$d символов</string>
+    <string name="edit_error_move">Полуход №%1$d «%2$s» невозможен в этой позиции</string>
+    <string name="edit_added">Партия добавлена</string>
+    <string name="button_save">Сохранить</string>
+    <string name="cd_add_game">Добавить партию вручную</string>
+    <string name="cd_edit_game">Редактировать партию</string>
 </resources>

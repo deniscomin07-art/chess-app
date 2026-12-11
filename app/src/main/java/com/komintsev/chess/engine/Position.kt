@@ -45,9 +45,13 @@ class Position private constructor(
         }
     }
 
-    /** Сделать ход (он должен быть легальным) и получить новую позицию. */
+    /**
+     * Сделать ход (он должен быть легальным) и получить новую позицию.
+     * Тексты исключений движка — технические сообщения для разработчика (на экран не выводятся),
+     * поэтому они не вынесены в strings.xml: движок — чистый Kotlin без доступа к ресурсам Android.
+     */
     fun makeMove(move: Move): Position {
-        require(move in legalMoves) { "Нелегальный ход: $move" }
+        require(move in legalMoves) { "Illegal move: $move" }
         return applyMove(move)
     }
 
@@ -333,10 +337,10 @@ class Position private constructor(
         /** Создать позицию из FEN. */
         fun fromFen(fen: String): Position {
             val parts = fen.trim().split(Regex("\\s+"))
-            require(parts.size >= 4) { "Неверный FEN: $fen" }
+            require(parts.size >= 4) { "Invalid FEN: $fen" }
             val cells = arrayOfNulls<Piece>(64)
             val rows = parts[0].split('/')
-            require(rows.size == 8) { "Неверный FEN: $fen" }
+            require(rows.size == 8) { "Invalid FEN: $fen" }
             for ((i, row) in rows.withIndex()) {
                 val rank = 7 - i
                 var file = 0
@@ -348,7 +352,7 @@ class Position private constructor(
                         file++
                     }
                 }
-                require(file == 8) { "Неверный FEN: $fen" }
+                require(file == 8) { "Invalid FEN: $fen" }
             }
             val side = if (parts[1] == "w") Side.WHITE else Side.BLACK
             val castling = parts[2]
@@ -385,7 +389,7 @@ class Position private constructor(
                 'b' -> PieceType.BISHOP
                 'n' -> PieceType.KNIGHT
                 'p' -> PieceType.PAWN
-                else -> throw IllegalArgumentException("Неизвестная фигура в FEN: $ch")
+                else -> throw IllegalArgumentException("Unknown piece in FEN: $ch")
             }
             return Piece(type, side)
         }

@@ -2,14 +2,14 @@
 <!-- Детали партии: ScrollView -> ConstraintLayout; маленькая доска, ходы, заметка, удаление -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:layout_height="wrap_content">
 
         <ImageButton
             android:id="@+id/buttonBack"
@@ -28,9 +28,20 @@
             android:layout_height="wrap_content"
             android:text="@string/details_title"
             app:layout_constraintBottom_toBottomOf="@id/buttonBack"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/buttonEdit"
             app:layout_constraintStart_toEndOf="@id/buttonBack"
             app:layout_constraintTop_toTopOf="@id/buttonBack" />
+
+        <!-- Переход на экран редактирования партии (Update) -->
+        <ImageButton
+            android:id="@+id/buttonEdit"
+            style="@style/Widget.Chess.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_edit_game"
+            android:src="@drawable/ic_edit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ProgressBar
             android:id="@+id/progressDetails"
@@ -188,12 +199,11 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editTitle"
-                    style="@style/Widget.Chess.EditText"
+                    style="@style/Widget.Chess.EditText.SingleLine"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textCapSentences"
-                    android:maxLength="60"
-                    android:maxLines="1" />
+                    android:maxLength="60" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -205,10 +215,9 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editNote"
-                    style="@style/Widget.Chess.EditText"
+                    style="@style/Widget.Chess.EditText.MultiLine"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="top"
                     android:inputType="textMultiLine|textCapSentences"
                     android:maxLength="500"
                     android:minLines="2" />
@@ -227,7 +236,6 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:drawableStart="@drawable/ic_save"
-                    android:drawableTint="@color/chess_on_primary"
                     android:text="@string/button_save_note" />
 
                 <!-- Удаление (Delete) с подтверждением -->

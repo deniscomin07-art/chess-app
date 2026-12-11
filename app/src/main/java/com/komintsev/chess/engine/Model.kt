@@ -41,8 +41,8 @@ class Square private constructor(val file: Int, val rank: Int) {
 
         /** Разбор записи вида «e2». */
         fun parse(name: String): Square {
-            require(name.length == 2) { "Неверное имя клетки: $name" }
-            return at(name[0] - 'a', name[1] - '1') ?: throw IllegalArgumentException("Неверное имя клетки: $name")
+            require(name.length == 2) { "Invalid square name: $name" }
+            return at(name[0] - 'a', name[1] - '1') ?: throw IllegalArgumentException("Invalid square name: $name")
         }
     }
 }

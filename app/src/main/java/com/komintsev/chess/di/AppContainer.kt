@@ -19,6 +19,7 @@ import com.komintsev.chess.domain.usecase.BuildPuzzlePositionUseCase
 import com.komintsev.chess.domain.usecase.CalculateStatsUseCase
 import com.komintsev.chess.domain.usecase.FilterGamesUseCase
 import com.komintsev.chess.domain.usecase.SaveGameUseCase
+import com.komintsev.chess.domain.usecase.ValidateGameFormUseCase
 import com.komintsev.chess.domain.usecase.ValidateRegistrationUseCase
 import com.komintsev.chess.notifications.WorkManagerReminderScheduler
 import kotlinx.serialization.json.Json
@@ -41,8 +42,11 @@ import java.util.concurrent.TimeUnit
  * (GameRepository, SessionRepository …) в тестах вместо настоящих классов подставляются фейки.
  *
  * `by lazy` — объект создаётся при первом обращении, а не при старте приложения.
+ *
+ * Класс `open`, а свойства репозиториев `open val`: в тестах скриншотов (Robolectric) создаётся
+ * наследник, который подменяет Room/сеть фейковыми репозиториями с тестовыми данными.
  */
-class AppContainer(context: Context) {
+open class AppContainer(context: Context) {
 
     private val appContext = context.applicationContext
 
@@ -71,21 +75,22 @@ class AppContainer(context: Context) {
 
     // ---------- Репозитории (наружу отдаём интерфейсы) ----------
 
-    val sessionRepository: SessionRepository by lazy { PrefsSessionRepository(appContext) }
+    open val sessionRepository: SessionRepository by lazy { PrefsSessionRepository(appContext) }
 
-    val settingsRepository: SettingsRepository by lazy { PrefsSettingsRepository(appContext, sessionRepository) }
+    open val settingsRepository: SettingsRepository by lazy { PrefsSettingsRepository(appContext, sessionRepository) }
 
-    val userRepository: UserRepository by lazy { UserRepositoryImpl(database.userDao(), PasswordHasher()) }
+    open val userRepository: UserRepository by lazy { UserRepositoryImpl(database.userDao(), PasswordHasher()) }
 
-    val gameRepository: GameRepository by lazy { GameRepositoryImpl(database.gameDao()) }
+    open val gameRepository: GameRepository by lazy { GameRepositoryImpl(database.gameDao()) }
 
-    val puzzleRepository: PuzzleRepository by lazy { PuzzleRepositoryImpl(lichessApi, database.puzzleDao()) }
+    open val puzzleRepository: PuzzleRepository by lazy { PuzzleRepositoryImpl(lichessApi, database.puzzleDao()) }
 
-    val reminderScheduler: ReminderScheduler by lazy { WorkManagerReminderScheduler(appContext) }
+    open val reminderScheduler: ReminderScheduler by lazy { WorkManagerReminderScheduler(appContext) }
 
     // ---------- Use case'ы (лёгкие объекты — создаём новые по запросу) ----------
 
     fun validateRegistrationUseCase() = ValidateRegistrationUseCase()
+    fun validateGameFormUseCase() = ValidateGameFormUseCase()
     fun saveGameUseCase() = SaveGameUseCase(gameRepository, sessionRepository)
     fun filterGamesUseCase() = FilterGamesUseCase()
     fun calculateStatsUseCase() = CalculateStatsUseCase()

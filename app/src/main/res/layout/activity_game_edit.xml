@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Добавление / редактирование партии: ScrollView -> ConstraintLayout -> карточки формы.
+     ScrollView позволяет пользоваться формой и в альбомной ориентации. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageButton
+            android:id="@+id/buttonBack"
+            style="@style/Widget.Chess.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textScreenTitle"
+            style="@style/Text.Chess.ScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/edit_title_add"
+            app:layout_constraintBottom_toBottomOf="@id/buttonBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonBack"
+            app:layout_constraintTop_toTopOf="@id/buttonBack" />
+
+        <ProgressBar
+            android:id="@+id/progressEdit"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="48dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttonBack" />
+
+        <LinearLayout
+            android:id="@+id/layoutForm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttonBack">
+
+            <!-- Игроки -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_players_title"
+                    app:drawableStartCompat="@drawable/ic_person" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutWhite"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_white_name">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editWhite"
+                        style="@style/Widget.Chess.EditText.SingleLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutBlack"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_black_name">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editBlack"
+                        style="@style/Widget.Chess.EditText.SingleLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <!-- Результат и причина окончания -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_result_title"
+                    app:drawableStartCompat="@drawable/ic_flag" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupResult"
+                    style="@style/Widget.Chess.ChipGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipResultWhite"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/result_white_win" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipResultBlack"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/result_black_win" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipResultDraw"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/result_draw" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    style="@style/Text.Chess.Player"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/edit_reason_title" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupReason"
+                    style="@style/Widget.Chess.ChipGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReasonCheckmate"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/reason_checkmate" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReasonResignation"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reason_resignation" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReasonStalemate"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reason_stalemate" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReasonAgreement"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reason_agreement" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipReasonOther"
+                        style="@style/Widget.Chess.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/edit_reason_other" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+                <!-- Ошибка согласованности результата и причины (видимость меняется из кода) -->
+                <TextView
+                    android:id="@+id/textReasonError"
+                    style="@style/Text.Chess.Error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_error_reason"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Название, заметка, ходы -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle.Section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/details_note_title"
+                    app:drawableStartCompat="@drawable/ic_edit" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutTitle"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_game_title">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editTitle"
+                        style="@style/Widget.Chess.EditText.SingleLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLength="60"
+                        android:inputType="textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutNote"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_game_note">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editNote"
+                        style="@style/Widget.Chess.EditText.MultiLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLength="500"
+                        android:minLines="2"
+                        android:inputType="textMultiLine|textCapSentences" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutMoves"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/edit_moves_title"
+                    app:placeholderText="@string/hint_moves">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editMoves"
+                        style="@style/Widget.Chess.EditText.MultiLine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minLines="2"
+                        android:inputType="textMultiLine|textNoSuggestions" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/textMovesHelp"
+                    style="@style/Text.Chess.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_moves_help" />
+            </LinearLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/buttonSave"
+                style="@style/Widget.Chess.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/ic_save"
+                android:text="@string/button_save" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

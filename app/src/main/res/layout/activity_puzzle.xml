@@ -2,14 +2,14 @@
 <!-- Задача дня: состояния загрузки / ошибки / содержимого -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:layout_height="wrap_content">
 
         <ImageButton
             android:id="@+id/buttonBack"
@@ -45,30 +45,28 @@
         <!-- Ошибка + «Повторить» -->
         <LinearLayout
             android:id="@+id/panelError"
-            style="@style/Widget.Chess.Panel"
+            style="@style/Widget.Chess.Panel.Center"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:gravity="center_horizontal"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/buttonBack">
 
             <ImageView
+                style="@style/Widget.Chess.Decor"
                 android:layout_width="56dp"
                 android:layout_height="56dp"
-                android:importantForAccessibility="no"
                 android:src="@drawable/ic_error"
                 app:tint="@color/chess_status_check" />
 
             <TextView
                 android:id="@+id/textError"
-                style="@style/Text.Chess.Body"
+                style="@style/Text.Chess.Body.Center"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:gravity="center"
                 android:text="@string/puzzle_error" />
 
             <androidx.appcompat.widget.AppCompatButton
@@ -78,8 +76,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:drawableStart="@drawable/ic_restart"
-                android:drawablePadding="8dp"
-                android:drawableTint="@color/chess_on_primary"
                 android:text="@string/button_retry" />
         </LinearLayout>
 
@@ -182,7 +178,6 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:drawableStart="@drawable/ic_lightbulb"
-                    android:drawableTint="@color/chess_primary"
                     android:text="@string/button_puzzle_hint" />
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -193,7 +188,6 @@
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:drawableStart="@drawable/ic_restart"
-                    android:drawableTint="@color/chess_on_primary"
                     android:text="@string/button_puzzle_restart" />
             </LinearLayout>
 

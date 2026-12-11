@@ -8,6 +8,10 @@
         <item name="colorOnPrimary">@color/chess_on_primary</item>
         <item name="colorPrimaryContainer">@color/chess_primary_container</item>
         <item name="colorSecondary">@color/chess_secondary</item>
+        <!-- Цвет выбранных чипов и FAB в Material 3 (иначе используется фиолетовый по умолчанию) -->
+        <item name="colorSecondaryContainer">@color/chess_primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/chess_text</item>
+        <item name="colorOnPrimaryContainer">@color/chess_text</item>
         <item name="colorSurface">@color/chess_surface</item>
         <item name="colorOnSurface">@color/chess_text</item>
         <item name="android:windowBackground">@color/chess_background</item>

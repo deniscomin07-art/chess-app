@@ -21,14 +21,21 @@
 | 1 | **AuthActivity** — вход и регистрация (стартовый экран) | Пользователи хранятся в Room, пароль — SHA-256 с солью. Проверки: логин 3–20 символов (латиница, цифры, «_»), пароль не короче 6 символов, повтор пароля совпадает, логин не занят. Ошибки выводятся под полями TextInputLayout. Есть гостевой режим. Сессия запоминается в SharedPreferences, при следующем запуске вход не нужен. |
 | 2 | **MenuActivity** — главное меню | Приветствие по имени. Пункты: «Новая игра», «История партий», «Задача дня», «Настройки и профиль». Кнопка «i» открывает экран автора. Выход из аккаунта. |
 | 3 | **MainActivity** — игра | Доска для двух игроков, имена берутся из настроек. Подсветка выбранной фигуры, ходов, взятий, шаха и последнего хода. Кнопки «Сдаться» и «Ничья». Законченная партия (мат, пат, ничья, сдача) **автоматически сохраняется в Room**, на экране появляется «Партия сохранена в историю». Есть панель подсказки и кнопка «i». |
-| 4 | **HistoryActivity** — история | RecyclerView со своими партиями пользователя. Поиск по имени игрока, чипы фильтра «Все / Белые / Чёрные / Ничья», сортировка по дате или числу ходов с переключателем направления (↑/↓). Если список пуст, показывается заглушка (isVisible). |
-| 5 | **GameDetailsActivity** — детали партии | Шапка: игроки, результат, дата, причина окончания. Маленькая доска для пошагового **реплея** (кнопки ⏮ ◀ ▶ ⏭) и список ходов в SAN; нажатие на ход переходит к нему. Название и заметка редактируются (**Update**), партия удаляется после диалога подтверждения (**Delete**). |
+| 4 | **HistoryActivity** — история | Кнопка «+» (FAB) открывает добавление партии вручную. RecyclerView со своими партиями пользователя. Поиск по имени игрока, чипы фильтра «Все / Белые / Чёрные / Ничья», сортировка по дате или числу ходов с переключателем направления (↑/↓). Если список пуст, показывается заглушка (isVisible). |
+| 5 | **GameDetailsActivity** — детали партии | Шапка: игроки, результат, дата, причина окончания. Маленькая доска для пошагового **реплея** (кнопки ⏮ ◀ ▶ ⏭) и список ходов в SAN; нажатие на ход переходит к нему. Кнопка-карандаш открывает полное редактирование партии. Название и заметка редактируются (**Update**), партия удаляется после диалога подтверждения (**Delete**). |
+| 9 | **GameEditActivity** — добавление / редактирование партии | Одна форма для двух режимов: без id — добавление (**Create**), с id — редактирование (**Update**). Поля: имена игроков, результат и причина окончания (чипы), название, заметка, а при добавлении — необязательные ходы в нотации SAN/PGN. `ValidateGameFormUseCase` проверяет имена, соответствие причины результату и легальность каждого хода шахматным движком; ошибки показываются под полями. |
 | 6 | **PuzzleActivity** — задача дня | Retrofit загружает `GET https://lichess.org/api/puzzle/daily`. Позиция восстанавливается из PGN (initialPly + 1 полуходов), ходы проверяются по решению (UCI), соперник отвечает автоматически. Обратная связь «Верно / Неверно / Решена!», подсказка и «Сначала». Задача кэшируется в Room и открывается без сети. Состояния загрузки и ошибки переключаются через isVisible, есть кнопка «Повторить». |
 | 7 | **SettingsActivity** — настройки и профиль | Имена игроков; тёмная тема (AppCompatDelegate + values-night); ежедневное напоминание с выбором времени (MaterialTimePicker) через WorkManager (канал уведомлений, разрешение POST_NOTIFICATIONS на Android 13+). Профиль показывает статистику: сыграно, побед, поражений, ничьих. |
 | 8 | **AuthorActivity** — об авторе | Аватар, текст о проекте, стилизованная кнопка «Назад» (`finish()`). |
 
-Полный CRUD для партий: **C** — сохранение после игры, **R** — история и детали, **U** — название и
-заметка, **D** — удаление.
+Полный CRUD для партий: **C** — сохранение после игры и ручное добавление («+» в истории), **R** — история и детали,
+**U** — название и заметка, а также полное редактирование на экране `GameEditActivity`, **D** — удаление.
+
+**Ориентация.** Ориентация экрана не зафиксирована. В альбомной ориентации для игры, задачи дня и истории
+используются отдельные макеты `res/layout-land/` (доска или фильтры слева, остальное справа), остальные экраны
+прокручиваются (`ScrollView`). Состояние (позиция на доске, выбранная фигура) переживает поворот благодаря ViewModel.
+
+Скриншоты всех экранов (светлая и тёмная тема, альбомная ориентация) лежат в [`docs/screenshots/`](docs/screenshots/).
 
 ## 3. Как запустить
 
@@ -51,7 +58,8 @@
 ./gradlew assembleDebug testDebugUnitTest lint
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`.
+APK: `app/build/outputs/apk/debug/app-debug.apk`. Готовый debug-APK для установки лежит в `apk/chess-debug.apk`
+(debug-подпись, Android 7.0+). На телефоне нужно разрешить установку из неизвестных источников.
 Инструментальный тест Room запускается на эмуляторе: `./gradlew connectedDebugAndroidTest`.
 
 **Проверенные версии:** Gradle 9.2.1, Android Gradle Plugin 8.13.2, Kotlin 2.3.21, KSP 2.3.15,
@@ -142,15 +150,18 @@ app/
     │   │   ├── notifications/                 # ReminderWorker, планировщик WorkManager, уведомление
     │   │   └── ui/
     │   │       ├── common/                    # ChessBoardBinder (доска), расширения
-    │   │       ├── auth/  menu/  game/  history/  details/  puzzle/  settings/  author/
+    │   │       ├── auth/  menu/  game/  history/  details/  edit/  puzzle/  settings/  author/
     │   └── res/
     │       ├── layout/        # activity_*.xml, item_*.xml
+    │       ├── layout-land/   # альбомные макеты: игра, задача дня, история
     │       ├── drawable/      # shape_*.xml (ShapeDrawable), bg_*.xml (selector), ic_*.xml (вектор), avatar.xml
     │       ├── values/        # strings.xml, styles.xml, colors.xml, themes.xml
     │       ├── values-night/  # colors.xml, themes.xml — тёмная тема
     │       └── values-v35/    # themes.xml — отключение edge-to-edge на Android 15
-    ├── test/                  # unit-тесты (73 шт.)
+    ├── test/                  # unit-тесты (82 шт.) и тесты-скриншоты (screenshots/)
     └── androidTest/           # инструментальный тест Room
+docs/screenshots/              # скриншоты экранов для отчёта и презентации
+apk/chess-debug.apk            # готовый debug-APK
 ```
 
 ## 7. База данных Room (`chess.db`, версия 1)
@@ -203,7 +214,7 @@ app/
 
 | № | Требование | Где смотреть |
 |---|-----------|--------------|
-| 1 | ViewBinding через backing property | `app/build.gradle.kts` (`viewBinding = true`). **Во всех 8 Activity**: `private var _binding: …Binding? = null`, `private val binding get() = _binding!!`, обнуление в `onDestroy()` — `ui/auth/AuthActivity.kt`, `ui/menu/MenuActivity.kt`, `ui/game/MainActivity.kt`, `ui/history/HistoryActivity.kt`, `ui/details/GameDetailsActivity.kt`, `ui/puzzle/PuzzleActivity.kt`, `ui/settings/SettingsActivity.kt`, `ui/author/AuthorActivity.kt`. В адаптерах — `ItemGameBinding`, `ItemMoveBinding` |
+| 1 | ViewBinding через backing property | `app/build.gradle.kts` (`viewBinding = true`). **Во всех 9 Activity**: `private var _binding: …Binding? = null`, `private val binding get() = _binding!!`, обнуление в `onDestroy()` — `ui/auth/AuthActivity.kt`, `ui/menu/MenuActivity.kt`, `ui/game/MainActivity.kt`, `ui/history/HistoryActivity.kt`, `ui/details/GameDetailsActivity.kt`, `ui/edit/GameEditActivity.kt`, `ui/puzzle/PuzzleActivity.kt`, `ui/settings/SettingsActivity.kt`, `ui/author/AuthorActivity.kt`. В адаптерах — `ItemGameBinding`, `ItemMoveBinding` |
 | 2 | ConstraintLayout и LinearLayout | Все `res/layout/activity_*.xml` построены на ConstraintLayout с вложенными LinearLayout. Доска — вертикальный LinearLayout из 8 горизонтальных (`item_board_row.xml`, `item_square.xml`, `ui/common/ChessBoardBinder.kt`) |
 | 3 | Динамический UI через `setOnClickListener` | Смена текста: статус «Ход белых/Шах!/Мат!», текст кнопок «Войти/Зарегистрироваться», «Показать/Скрыть подсказку». Смена цвета: подсветка клеток, цвет статуса и фона панели, бейджи результатов, обратная связь в задаче. `isVisible`: поле «Повторите пароль», панель окончания партии, панель подсказки, пустое состояние истории, загрузка/ошибка/содержимое задачи, выбор времени напоминания. Файлы: `MainActivity.kt`, `AuthActivity.kt`, `HistoryActivity.kt`, `PuzzleActivity.kt`, `SettingsActivity.kt`, `GameDetailsActivity.kt` |
 | 4 | Собственные ShapeDrawable | `res/drawable/shape_*.xml` (29 файлов: клетки, рамка доски, подсветки, панели статуса, карточки, бейджи, кнопки primary/secondary/danger/disabled, ходы, аватар) и selector'ы `bg_*.xml` |
@@ -211,18 +222,19 @@ app/
 | 6 | Стили и строки | `res/values/styles.xml` — все повторяющиеся атрибуты (тексты, кнопки, панели, карточки, поля ввода, чипы, переключатели, доска). `res/values/strings.xml` — **все** тексты, включая ошибки, форматы и символы фигур; в layout и Kotlin нет захардкоженного текста |
 | 7 | Кастомная тема | `res/values/themes.xml` (Material3 DayNight, свои цвета, `android:statusBarColor`, `android:navigationBarColor`), `res/values-night/themes.xml` и `values-night/colors.xml` (тёмная тема), `res/values-v35/themes.xml` (чтобы цвет StatusBar работал на Android 15) |
 | 8 | Кнопка «i» и явный Intent | `activity_menu.xml` и `activity_main.xml` (`buttonAuthor`, правый верхний угол); `MenuActivity.kt` / `MainActivity.kt`: `startActivity(Intent(this, AuthorActivity::class.java))` |
-| 9 | Регистрация Activity | `AndroidManifest.xml` — все 8 Activity, в том числе `.ui.author.AuthorActivity`, внутри `<application>` |
+| 9 | Регистрация Activity | `AndroidManifest.xml` — все 9 Activity, в том числе `.ui.author.AuthorActivity`, внутри `<application>` |
 | 10 | Экран автора | `layout/activity_author.xml`, `ui/author/AuthorActivity.kt`: ImageView `@drawable/avatar`, TextView со строкой `author_info`, в которую подставляется `supervisor_name`, и стилизованная кнопка «Назад» (`finish()`) |
 
 ### Что ещё сделано для оценки «4»
-* Многоэкранное приложение (8 экранов) с навигацией через явные Intent'ы.
+* Многоэкранное приложение (9 экранов) с навигацией через явные Intent'ы.
 * MVVM + слои data / domain / ui, use case'ы, интерфейсы репозиториев, ручной DI.
 * Локальная БД Room (3 таблицы, Flow, полный CRUD), сеть (Retrofit, OkHttp, kotlinx.serialization), кэширование для офлайна.
 * Авторизация с хэшированием паролей и валидацией, гостевой режим, запоминание сессии.
 * RecyclerView с поиском, фильтрами и сортировкой; диалог подтверждения.
 * WorkManager, уведомления, runtime-разрешение, тёмная тема.
-* 73 unit-теста (движок, нотация, валидация, хэширование, фильтры и сортировка, статистика,
+* 82 unit-теста (движок, нотация, валидация, хэширование, фильтры и сортировка, статистика,
   проверка решения задачи, разбор JSON, все ViewModel с фейковыми репозиториями) и инструментальный тест Room.
+* Поддержка альбомной ориентации, 9 экранов (включая добавление/редактирование партии).
 
 ## 10. Как заменить аватар
 
@@ -239,7 +251,38 @@ app/
 ```
 * `engine/PositionTest`, `engine/NotationTest` — правила, perft, SAN/UCI/PGN.
 * `domain/DomainTests` — PasswordHasher, ValidateRegistrationUseCase, FilterGamesUseCase, CalculateStatsUseCase.
+* `domain/ValidateGameFormUseCaseTest` — проверка формы добавления/редактирования партии.
 * `domain/PuzzleTest` — разбор реального ответа Lichess, восстановление позиции, проверка решения.
-* `ui/ViewModelTests` — Auth, Menu, Game, History, GameDetails, Puzzle, Settings (фейки и `kotlinx-coroutines-test`).
+* `ui/ViewModelTests` — Auth, Menu, Game, History, GameDetails, GameEdit, Puzzle, Settings (фейки и `kotlinx-coroutines-test`).
 * `data/ReminderDelayTest` — расчёт времени напоминания.
 * `androidTest/.../ChessDatabaseTest` — Room на устройстве.
+
+### Скриншоты (Roborazzi + Robolectric)
+
+Скриншоты снимаются на JVM без эмулятора: Robolectric рисует экраны приложения, Roborazzi сохраняет PNG.
+Библиотеки подключены только как тестовые зависимости и в APK не попадают. Чтобы обычный прогон тестов
+не тратил на них время, тесты из пакета `screenshots` по умолчанию исключены и запускаются только с флагом `-Pscreenshots`:
+
+```
+./gradlew testDebugUnitTest -Pscreenshots
+```
+
+PNG сохраняются в `docs/screenshots/` (размер Pixel 7, ≈1080×2400 px). Тестовое приложение
+`screenshots/ScreenshotApp.kt` подменяет Room, сеть и WorkManager фейковыми репозиториями с тестовыми
+данными (пользователь `denis`, 6 партий, задача дня из кэша), поэтому интернет не нужен.
+
+## 12. Git и GitHub
+
+В проекте есть локальный git-репозиторий с историей этапов разработки (`git log --oneline`).
+Чтобы опубликовать проект на GitHub:
+
+1. Создайте на github.com пустой репозиторий (без README), например `chess-app`.
+2. В папке проекта выполните:
+   ```
+   git remote add origin https://github.com/<ваш_логин>/chess-app.git
+   git branch -M main
+   git push -u origin main
+   ```
+3. Если хотите, укажите свою почту в настройках git: `git config user.email <почта>`.
+
+Файл `local.properties` с путём к SDK в репозиторий не попадает (он в `.gitignore`).

@@ -2,30 +2,30 @@
 <!-- История партий: ConstraintLayout, поиск, чипы фильтра/сортировки, RecyclerView, пустое состояние -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.Screen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp">
+    android:layout_height="match_parent">
 
-        <ImageButton
-            android:id="@+id/buttonBack"
-            style="@style/Widget.Chess.IconButton"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_back"
-            android:src="@drawable/ic_arrow_back"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <ImageButton
+        android:id="@+id/buttonBack"
+        style="@style/Widget.Chess.IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/cd_back"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/textScreenTitle"
-            style="@style/Text.Chess.ScreenTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/history_title"
-            app:layout_constraintBottom_toBottomOf="@id/buttonBack"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/buttonBack"
-            app:layout_constraintTop_toTopOf="@id/buttonBack" />
+    <TextView
+        android:id="@+id/textScreenTitle"
+        style="@style/Text.Chess.ScreenTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/history_title"
+        app:layout_constraintBottom_toBottomOf="@id/buttonBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/buttonBack"
+        app:layout_constraintTop_toTopOf="@id/buttonBack" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/layoutSearch"
@@ -43,11 +43,10 @@
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/editSearch"
-            style="@style/Widget.Chess.EditText"
+            style="@style/Widget.Chess.EditText.SingleLine"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPersonName"
-            android:maxLines="1" />
+            android:inputType="textPersonName" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <HorizontalScrollView
@@ -73,17 +72,23 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/chip_all" />            <com.google.android.material.chip.Chip
+                android:text="@string/chip_all" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipWhite"
                 style="@style/Widget.Chess.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/chip_white" />            <com.google.android.material.chip.Chip
+                android:text="@string/chip_white" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipBlack"
                 style="@style/Widget.Chess.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/chip_black" />            <com.google.android.material.chip.Chip
+                android:text="@string/chip_black" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipDraw"
                 style="@style/Widget.Chess.Chip"
                 android:layout_width="wrap_content"
@@ -108,7 +113,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="@string/chip_sort_date" />            <com.google.android.material.chip.Chip
+                android:text="@string/chip_sort_date" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipSortMoves"
                 style="@style/Widget.Chess.Chip"
                 android:layout_width="wrap_content"
@@ -144,6 +151,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:clipToPadding="false"
+        android:paddingBottom="88dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -161,10 +169,9 @@
     <!-- Пустое состояние (isVisible) -->
     <LinearLayout
         android:id="@+id/layoutEmpty"
-        style="@style/Widget.Chess.Panel"
+        style="@style/Widget.Chess.Panel.Center"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/recyclerGames"
         app:layout_constraintEnd_toEndOf="parent"
@@ -172,20 +179,30 @@
         app:layout_constraintTop_toTopOf="@id/recyclerGames">
 
         <ImageView
+            style="@style/Widget.Chess.Decor"
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:importantForAccessibility="no"
             android:src="@drawable/ic_history"
             app:tint="@color/chess_text_secondary" />
 
         <TextView
             android:id="@+id/textEmpty"
-            style="@style/Text.Chess.Body"
+            style="@style/Text.Chess.Body.Center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="center"
             android:text="@string/history_empty" />
     </LinearLayout>
+
+    <!-- Добавление партии вручную (Create) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        style="@style/Widget.Chess.Fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/cd_add_game"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@drawable/ic_add" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

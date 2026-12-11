@@ -9,15 +9,18 @@ import com.komintsev.chess.notifications.ReminderNotifications
  * Собственный класс Application (указан в AndroidManifest: android:name=".ChessApp").
  * Создаётся системой раньше всех экранов — здесь создаём DI-контейнер и применяем тему.
  */
-class ChessApp : Application() {
+open class ChessApp : Application() {
 
     /** Единственный контейнер зависимостей на всё приложение. */
     lateinit var container: AppContainer
         private set
 
+    /** Создание контейнера вынесено в метод, чтобы тестовое приложение могло подставить свой. */
+    protected open fun createContainer(): AppContainer = AppContainer(this)
+
     override fun onCreate() {
         super.onCreate()
-        container = AppContainer(this)
+        container = createContainer()
 
         // Тёмная тема из настроек (AppCompatDelegate переключает ресурсы values / values-night)
         val dark = container.settingsRepository.getSettings().darkTheme

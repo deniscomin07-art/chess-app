@@ -2,21 +2,21 @@
 <!-- Экран входа/регистрации: ScrollView -> ConstraintLayout -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Chess.ScrollScreen"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/Widget.Chess.Screen.Wide"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:layout_height="wrap_content">
 
         <ImageView
+            style="@style/Widget.Chess.Decor"
             android:id="@+id/imageLogo"
             android:layout_width="96dp"
             android:layout_height="96dp"
             android:layout_marginTop="16dp"
-            android:importantForAccessibility="no"
             android:src="@drawable/ic_chess_king"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -46,11 +46,10 @@
 
         <TextView
             android:id="@+id/textAuthSubtitle"
-            style="@style/Text.Chess.Caption"
+            style="@style/Text.Chess.Caption.Center"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:gravity="center"
             android:text="@string/auth_subtitle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -77,11 +76,10 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editLogin"
-                    style="@style/Widget.Chess.EditText"
+                    style="@style/Widget.Chess.EditText.SingleLine"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:maxLines="1" />
+                    android:inputType="text" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -94,11 +92,10 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editPassword"
-                    style="@style/Widget.Chess.EditText"
+                    style="@style/Widget.Chess.EditText.SingleLine"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:maxLines="1" />
+                    android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -112,11 +109,10 @@
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editConfirm"
-                    style="@style/Widget.Chess.EditText"
+                    style="@style/Widget.Chess.EditText.SingleLine"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
-                    android:maxLines="1" />
+                    android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView

@@ -17,7 +17,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -72,16 +71,33 @@ class GameDetailsViewModel(
     private val _events = Channel<DetailsEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
 
+    /** Флаги, чтобы после удаления не показывать «партия не найдена». */
+    private var deleted = false
+    private var notFoundSent = false
+
     init {
+        // Подписка на партию: после редактирования на экране GameEditActivity данные обновятся сами
         viewModelScope.launch {
-            val game = gameRepository.observeGame(gameId).first()
-            if (game == null) {
-                _state.update { it.copy(isLoading = false) }
-                _events.send(DetailsEvent.NOT_FOUND)
-            } else {
-                val replay = Replay.from(game.moves)
-                // Сразу показываем финальную позицию
-                _state.value = GameDetailsUiState(isLoading = false, game = game, replay = replay, ply = replay.moves.size)
+            gameRepository.observeGame(gameId).collect { game ->
+                if (game == null) {
+                    _state.update { it.copy(isLoading = false) }
+                    if (!deleted && !notFoundSent) {
+                        notFoundSent = true
+                        _events.send(DetailsEvent.NOT_FOUND)
+                    }
+                    return@collect
+                }
+                _state.update { old ->
+                    // Если ходы не изменились — сохраняем текущий полуход реплея
+                    val oldReplay = old.replay
+                    if (oldReplay != null && old.game?.moves == game.moves) {
+                        old.copy(isLoading = false, game = game)
+                    } else {
+                        val replay = Replay.from(game.moves)
+                        // Сразу показываем финальную позицию
+                        GameDetailsUiState(isLoading = false, game = game, replay = replay, ply = replay.moves.size)
+                    }
+                }
             }
         }
     }
@@ -108,6 +124,7 @@ class GameDetailsViewModel(
 
     /** Delete: удалить партию (после подтверждения в диалоге). */
     fun delete() {
+        deleted = true
         viewModelScope.launch {
             gameRepository.deleteGame(gameId)
             _events.send(DetailsEvent.DELETED)

@@ -3,6 +3,8 @@
     <!-- Палитра темы -->
     <color name="chess_primary">#5D4037</color>
     <color name="chess_primary_dark">#3E2723</color>
+    <!-- Цвет заголовков: в тёмной теме светлый, иначе заголовок сливается с фоном -->
+    <color name="chess_title">#3E2723</color>
     <color name="chess_primary_container">#EFDCD3</color>
     <color name="chess_secondary">#2E7D32</color>
     <color name="chess_background">#FAF3E8</color>
