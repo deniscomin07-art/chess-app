@@ -38,4 +38,21 @@
     <!-- Кнопки -->
     <color name="chess_button_pressed">#3E2723</color>
     <color name="chess_button_secondary_pressed">#EFDCD3</color>
+
+    <!-- Бейджи результата -->
+    <color name="chess_badge_white_bg">#FFFFFF</color>
+    <color name="chess_badge_white_text">#3E2723</color>
+    <color name="chess_badge_black_bg">#212121</color>
+    <color name="chess_badge_black_text">#FFFFFF</color>
+    <color name="chess_badge_draw_bg">#ECEFF1</color>
+    <color name="chess_badge_draw_text">#37474F</color>
+    <color name="chess_badge_stroke">#8D6E63</color>
+
+    <!-- Прочее -->
+    <color name="chess_danger">#C62828</color>
+    <color name="chess_danger_pressed">#8E0000</color>
+    <color name="chess_highlight_hint">#8042A5F5</color>
+    <color name="chess_highlight_hint_stroke">#1565C0</color>
+    <color name="chess_move_current">#FFE082</color>
+    <color name="chess_move_current_text">#3E2723</color>
 </resources>

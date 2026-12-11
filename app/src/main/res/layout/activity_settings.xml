@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Настройки и профиль: ScrollView -> ConstraintLayout -> карточки (LinearLayout) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <ImageButton
+            android:id="@+id/buttonBack"
+            style="@style/Widget.Chess.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/cd_back"
+            android:src="@drawable/ic_arrow_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textScreenTitle"
+            style="@style/Text.Chess.ScreenTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            app:layout_constraintBottom_toBottomOf="@id/buttonBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonBack"
+            app:layout_constraintTop_toTopOf="@id/buttonBack" />
+
+        <LinearLayout
+            android:id="@+id/layoutSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buttonBack">
+
+            <!-- Профиль и статистика -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="8dp"
+                    app:drawableStartCompat="@drawable/ic_person"
+                    app:drawableTint="@color/chess_primary"
+                    android:text="@string/profile_title" />
+
+                <TextView
+                    android:id="@+id/textProfileName"
+                    style="@style/Text.Chess.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:id="@+id/textStatsTitle"
+                    style="@style/Text.Chess.Player"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/textStats"
+                    style="@style/Text.Chess.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <!-- Имена игроков -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_players_title" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutWhiteName"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:hint="@string/hint_white_name">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editWhiteName"
+                        style="@style/Widget.Chess.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="30"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutBlackName"
+                    style="@style/Widget.Chess.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_black_name">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/editBlackName"
+                        style="@style/Widget.Chess.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName|textCapWords"
+                        android:maxLength="30"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/buttonSaveNames"
+                    style="@style/Widget.Chess.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_save"
+                    android:drawableTint="@color/chess_on_primary"
+                    android:text="@string/button_save_names" />
+            </LinearLayout>
+
+            <!-- Оформление -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_appearance_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:saveEnabled="false"
+                    android:id="@+id/switchDarkTheme"
+                    style="@style/Widget.Chess.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="12dp"
+                    app:drawableStartCompat="@drawable/ic_dark_mode"
+                    app:drawableTint="@color/chess_primary"
+                    android:text="@string/settings_dark_theme" />
+            </LinearLayout>
+
+            <!-- Напоминание -->
+            <LinearLayout
+                style="@style/Widget.Chess.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Text.Chess.Subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_reminder_title" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:saveEnabled="false"
+                    android:id="@+id/switchReminder"
+                    style="@style/Widget.Chess.Switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="12dp"
+                    app:drawableStartCompat="@drawable/ic_notifications"
+                    app:drawableTint="@color/chess_primary"
+                    android:text="@string/settings_reminder" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/buttonReminderTime"
+                    style="@style/Widget.Chess.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:drawableStart="@drawable/ic_schedule"
+                    android:drawableTint="@color/chess_primary"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

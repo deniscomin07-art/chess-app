@@ -45,4 +45,150 @@
     <!-- ФИО руководителя проекта -->
     <string name="supervisor_name">Кусков Федор Витальевич</string>
     <string name="button_back">Назад</string>
+
+    <!-- Общее -->
+    <string name="cd_back">Назад</string>
+    <string name="default_white_name">Игрок 1</string>
+    <string name="default_black_name">Соперник</string>
+    <string name="guest_name">Гость</string>
+    <string name="button_cancel">Отмена</string>
+    <string name="button_delete">Удалить</string>
+    <string name="players_vs_format">%1$s — %2$s</string>
+    <string name="moves_count_format">Ходов: %1$d</string>
+    <string name="result_white_win">Победа белых</string>
+    <string name="result_black_win">Победа чёрных</string>
+    <string name="result_draw">Ничья</string>
+    <string name="reason_checkmate">мат</string>
+    <string name="reason_stalemate">пат</string>
+    <string name="reason_insufficient">недостаточно материала</string>
+    <string name="reason_fifty">правило 50 ходов</string>
+    <string name="reason_resignation">сдача</string>
+    <string name="reason_agreement">по соглашению</string>
+
+    <!-- Вход и регистрация -->
+    <string name="auth_title_login">Вход</string>
+    <string name="auth_title_register">Регистрация</string>
+    <string name="auth_subtitle">Войдите, чтобы сохранять историю своих партий</string>
+    <string name="hint_login">Логин</string>
+    <string name="hint_password">Пароль</string>
+    <string name="hint_confirm">Повторите пароль</string>
+    <string name="auth_login_rules">Логин: 3–20 символов, латинские буквы, цифры и «_». Пароль: не менее 6 символов.</string>
+    <string name="button_login">Войти</string>
+    <string name="button_register">Зарегистрироваться</string>
+    <string name="auth_switch_to_register">Нет аккаунта? Зарегистрироваться</string>
+    <string name="auth_switch_to_login">Уже есть аккаунт? Войти</string>
+    <string name="button_guest">Продолжить как гость</string>
+    <string name="error_empty">Заполните поле</string>
+    <string name="error_login_short">Логин должен быть не короче %1$d символов</string>
+    <string name="error_login_long">Логин должен быть не длиннее %1$d символов</string>
+    <string name="error_login_chars">Только латинские буквы, цифры и «_»</string>
+    <string name="error_login_taken">Такой логин уже занят</string>
+    <string name="error_password_short">Пароль должен быть не короче %1$d символов</string>
+    <string name="error_password_mismatch">Пароли не совпадают</string>
+    <string name="error_wrong_credentials">Неверный логин или пароль</string>
+
+    <!-- Главное меню -->
+    <string name="menu_greeting">Привет, %1$s!</string>
+    <string name="menu_subtitle">Во что сыграем сегодня?</string>
+    <string name="menu_guest_note">Гостевой режим: партии сохраняются на этом устройстве в общий гостевой профиль</string>
+    <string name="button_menu_new_game">Новая игра</string>
+    <string name="button_menu_history">История партий</string>
+    <string name="button_menu_puzzle">Задача дня</string>
+    <string name="button_menu_settings">Настройки и профиль</string>
+    <string name="button_logout">Выйти из аккаунта</string>
+    <string name="button_exit_guest">Выйти из гостевого режима</string>
+
+    <!-- Игра -->
+    <string name="player_white_format">Белые: %1$s</string>
+    <string name="player_black_format">Чёрные: %1$s</string>
+    <string name="move_counter_format">Сделано ходов: %1$d</string>
+    <string name="button_resign">Сдаться</string>
+    <string name="button_draw">Ничья</string>
+    <string name="game_over_format">%1$s (%2$s)</string>
+    <string name="game_saved">Партия сохранена в историю</string>
+    <string name="game_save_failed">Не удалось сохранить партию</string>
+    <string name="button_open_history">К истории</string>
+
+    <!-- История -->
+    <string name="history_title">История партий</string>
+    <string name="hint_search">Поиск по имени игрока</string>
+    <string name="chip_all">Все</string>
+    <string name="chip_white">Белые</string>
+    <string name="chip_black">Чёрные</string>
+    <string name="chip_draw">Ничья</string>
+    <string name="chip_sort_date">По дате</string>
+    <string name="chip_sort_moves">По ходам</string>
+    <string name="cd_sort_ascending">По возрастанию</string>
+    <string name="cd_sort_descending">По убыванию</string>
+    <string name="history_count_format">Показано: %1$d из %2$d</string>
+    <string name="history_empty">Пока нет сохранённых партий. Сыграйте первую!</string>
+    <string name="history_nothing_found">Ничего не найдено. Измените поиск или фильтр.</string>
+
+    <!-- Детали партии -->
+    <string name="details_title">Партия</string>
+    <string name="details_info_format">%1$s · %2$s · ходов: %3$d</string>
+    <string name="details_ply_format">Полуход %1$d из %2$d</string>
+    <string name="move_numbered_format">%1$d. %2$s</string>
+    <string name="details_moves_title">Ходы</string>
+    <string name="details_no_moves">В партии не было ходов</string>
+    <string name="details_note_title">Название и заметка</string>
+    <string name="hint_game_title">Название партии</string>
+    <string name="hint_game_note">Заметка</string>
+    <string name="button_save_note">Сохранить</string>
+    <string name="details_note_saved">Изменения сохранены</string>
+    <string name="details_delete_title">Удалить партию?</string>
+    <string name="details_delete_message">Партия будет удалена из истории без возможности восстановления.</string>
+    <string name="details_deleted">Партия удалена</string>
+    <string name="details_not_found">Партия не найдена</string>
+    <string name="cd_first">В начало</string>
+    <string name="cd_prev">Предыдущий ход</string>
+    <string name="cd_next">Следующий ход</string>
+    <string name="cd_last">В конец</string>
+
+    <!-- Задача дня -->
+    <string name="puzzle_title">Задача дня</string>
+    <string name="puzzle_source">Источник: lichess.org</string>
+    <string name="puzzle_info_format">Рейтинг задачи: %1$d · решали: %2$d раз</string>
+    <string name="puzzle_themes_format">Темы: %1$s</string>
+    <string name="puzzle_offline">Нет сети — показана сохранённая задача</string>
+    <string name="puzzle_solved_before">Вы уже решали эту задачу</string>
+    <string name="puzzle_task_white">Ход белых: найдите лучший ход</string>
+    <string name="puzzle_task_black">Ход чёрных: найдите лучший ход</string>
+    <string name="puzzle_correct">Верно! Продолжайте</string>
+    <string name="puzzle_wrong">Неверно, попробуйте ещё раз</string>
+    <string name="puzzle_solved">Задача решена! Отлично!</string>
+    <string name="puzzle_error">Не удалось загрузить задачу. Проверьте подключение к интернету.</string>
+    <string name="button_retry">Повторить</string>
+    <string name="button_puzzle_hint">Подсказка</string>
+    <string name="button_puzzle_restart">Сначала</string>
+
+    <!-- Настройки и профиль -->
+    <string name="settings_title">Настройки</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_user_format">Пользователь: %1$s</string>
+    <string name="profile_guest_format">Гостевой режим (%1$s)</string>
+    <string name="stats_title_format">Статистика игрока «%1$s»</string>
+    <string name="stats_format">Сыграно партий: %1$d
+Побед: %2$d
+Поражений: %3$d
+Ничьих: %4$d</string>
+    <string name="settings_players_title">Имена игроков</string>
+    <string name="hint_white_name">Белые</string>
+    <string name="hint_black_name">Чёрные</string>
+    <string name="button_save_names">Сохранить имена</string>
+    <string name="settings_names_saved">Имена сохранены</string>
+    <string name="settings_names_empty">Имена не должны быть пустыми</string>
+    <string name="settings_appearance_title">Оформление</string>
+    <string name="settings_dark_theme">Тёмная тема</string>
+    <string name="settings_reminder_title">Напоминание</string>
+    <string name="settings_reminder">Ежедневно напоминать о задаче дня</string>
+    <string name="settings_time_format">Время: %1$02d:%2$02d</string>
+    <string name="settings_pick_time">Время напоминания</string>
+    <string name="settings_permission_denied">Без разрешения на уведомления напоминание не работает</string>
+
+    <!-- Уведомления -->
+    <string name="notification_channel_name">Напоминания</string>
+    <string name="notification_channel_description">Ежедневное напоминание о задаче дня</string>
+    <string name="notification_title">Задача дня ждёт!</string>
+    <string name="notification_text">Решите сегодняшнюю шахматную задачу с Lichess</string>
 </resources>

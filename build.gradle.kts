@@ -1,5 +1,7 @@
-// Корневой build-файл: только объявление плагинов (версии берутся из libs.versions.toml)
+// Корневой build-файл: только объявление плагинов (версии берутся из gradle/libs.versions.toml)
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.ksp) apply false
 }

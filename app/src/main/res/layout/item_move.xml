@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Элемент горизонтального списка ходов (LinearLayout + TextView) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="0dp"
+    android:paddingEnd="6dp">
+
+    <TextView
+        android:id="@+id/textMove"
+        style="@style/Text.Chess.Move"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_move_normal" />
+</LinearLayout>

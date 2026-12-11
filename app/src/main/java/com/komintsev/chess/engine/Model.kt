@@ -48,7 +48,7 @@ class Square private constructor(val file: Int, val rank: Int) {
 }
 
 /**
- * Ход. Для превращения пешки [promotion] = ферзь (по заданию — всегда в ферзя).
+ * Ход. [promotion] — в какую фигуру превращается пешка (в игре интерфейс выбирает ферзя).
  * [isEnPassant] — взятие на проходе, [isCastling] — рокировка (ход короля на две клетки).
  */
 data class Move(
@@ -58,7 +58,16 @@ data class Move(
     val isEnPassant: Boolean = false,
     val isCastling: Boolean = false
 ) {
-    override fun toString(): String = "$from$to" + if (promotion != null) "q" else ""
+    /** Запись в формате UCI: «e2e4», «e7e8q». Так ходы хранятся в базе данных. */
+    fun toUci(): String = "$from$to" + when (promotion) {
+        PieceType.QUEEN -> "q"
+        PieceType.ROOK -> "r"
+        PieceType.BISHOP -> "b"
+        PieceType.KNIGHT -> "n"
+        else -> ""
+    }
+
+    override fun toString(): String = toUci()
 }
 
 /** Права на рокировку обеих сторон. */

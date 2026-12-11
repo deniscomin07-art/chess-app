@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- [Требование 7] Кастомная тема: свои цвета, цвет StatusBar и NavigationBar -->
-    <style name="Base.Theme.Chess" parent="Theme.Material3.Light.NoActionBar">
+    <!-- [Требование 7] Кастомная тема: свои цвета, цвет StatusBar и NavigationBar.
+         Родитель DayNight: светлая/тёмная тема переключается через AppCompatDelegate,
+         цвета для тёмной темы — в values-night/colors.xml и values-night/themes.xml. -->
+    <style name="Base.Theme.Chess" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/chess_primary</item>
         <item name="colorOnPrimary">@color/chess_on_primary</item>
         <item name="colorPrimaryContainer">@color/chess_primary_container</item>

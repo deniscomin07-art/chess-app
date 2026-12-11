@@ -5,7 +5,7 @@ package com.komintsev.chess.engine
  * Объект неизменяемый: [makeMove] возвращает НОВУЮ позицию.
  *
  * Реализовано: генерация легальных ходов, шах, мат, пат, рокировка,
- * взятие на проходе, превращение пешки в ферзя, ничья (недостаток материала, правило 50 ходов).
+ * взятие на проходе, превращение пешки (в игре — в ферзя), ничья (недостаток материала, правило 50 ходов).
  */
 class Position private constructor(
     private val cells: Array<Piece?>,
@@ -166,9 +166,13 @@ class Position private constructor(
         val lastRank = piece.side.opposite.homeRank
 
         fun add(to: Square, enPassant: Boolean = false) {
-            // Достигнув последней горизонтали, пешка превращается в ферзя
-            val promo = if (to.rank == lastRank) PieceType.QUEEN else null
-            out.add(Move(from, to, promotion = promo, isEnPassant = enPassant))
+            if (to.rank == lastRank) {
+                // Превращение: генерируем все 4 варианта (нужно для разбора партий/задач Lichess).
+                // В игре интерфейс всегда выбирает ферзя (см. GameViewModel).
+                for (type in PROMOTION_TYPES) out.add(Move(from, to, promotion = type))
+            } else {
+                out.add(Move(from, to, isEnPassant = enPassant))
+            }
         }
 
         // Ход вперёд на одну и на две клетки
@@ -321,6 +325,7 @@ class Position private constructor(
         )
         private val ROOK_DIRS = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
         private val BISHOP_DIRS = listOf(1 to 1, 1 to -1, -1 to 1, -1 to -1)
+        private val PROMOTION_TYPES = listOf(PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT)
 
         /** Начальная расстановка. */
         fun initial(): Position = fromFen(INITIAL_FEN)

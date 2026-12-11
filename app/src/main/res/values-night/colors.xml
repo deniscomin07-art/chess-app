@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Цвета тёмной темы: подменяют одноимённые цвета из values/colors.xml при включённом ночном режиме -->
+<resources>
+    <color name="chess_primary">#D7B8A8</color>
+    <color name="chess_primary_dark">#140E0C</color>
+    <color name="chess_primary_container">#4E342E</color>
+    <color name="chess_secondary">#81C784</color>
+    <color name="chess_background">#1C1715</color>
+    <color name="chess_surface">#2A2320</color>
+    <color name="chess_on_primary">#20140F</color>
+    <color name="chess_text">#F2E7E2</color>
+    <color name="chess_text_secondary">#C4B5AE</color>
+
+    <color name="chess_board_frame">#0E0907</color>
+    <color name="chess_square_light">#D9C3A0</color>
+    <color name="chess_square_dark">#9C7552</color>
+
+    <color name="chess_status_normal">#F2E7E2</color>
+    <color name="chess_status_check">#FF8A80</color>
+    <color name="chess_status_gameover">#A5D6A7</color>
+    <color name="chess_status_bg_normal">#2A2320</color>
+    <color name="chess_status_bg_check">#3D2020</color>
+    <color name="chess_status_bg_gameover">#1F3321</color>
+
+    <color name="chess_button_pressed">#A1887F</color>
+    <color name="chess_button_secondary_pressed">#4E342E</color>
+
+    <color name="chess_badge_draw_bg">#455A64</color>
+    <color name="chess_badge_draw_text">#ECEFF1</color>
+    <color name="chess_danger">#EF5350</color>
+    <color name="chess_danger_pressed">#C62828</color>
+</resources>
