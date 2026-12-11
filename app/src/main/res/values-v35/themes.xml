@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15 (targetSdk 35) включает edge-to-edge и игнорирует statusBarColor.
+         Отказываемся от этого, чтобы кастомный цвет StatusBar продолжал работать. -->
+    <style name="Theme.Chess" parent="Base.Theme.Chess">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

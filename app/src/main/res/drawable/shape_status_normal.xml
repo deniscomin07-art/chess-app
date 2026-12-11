@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Панель статуса партии (normal): заливка, обводка, скругление -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/chess_status_bg_normal" />
+    <stroke android:width="2dp" android:color="@color/chess_primary" />
+    <corners android:radius="14dp" />
+</shape>

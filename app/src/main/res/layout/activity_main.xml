@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [Требование 2] Корень — ConstraintLayout; доска — вертикальный LinearLayout из 8 горизонтальных LinearLayout -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textTitle"
+        style="@style/Text.Chess.Title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/main_title"
+        app:layout_constraintBottom_toBottomOf="@id/buttonAuthor"
+        app:layout_constraintEnd_toStartOf="@id/buttonRestart"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/buttonAuthor" />
+
+    <!-- Кнопка «Начать заново» (векторная иконка) -->
+    <ImageButton
+        android:id="@+id/buttonRestart"
+        style="@style/Widget.Chess.IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="@string/cd_restart_button"
+        android:src="@drawable/ic_restart"
+        app:layout_constraintEnd_toStartOf="@id/buttonAuthor"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- [Требование 8] Кнопка «i» в правом верхнем углу открывает экран автора -->
+    <ImageButton
+        android:id="@+id/buttonAuthor"
+        style="@style/Widget.Chess.IconButton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/cd_author_button"
+        android:src="@drawable/ic_info"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Панель статуса: «Ход белых», «Шах!», «Мат!» -->
+    <LinearLayout
+        android:id="@+id/panelStatus"
+        style="@style/Widget.Chess.StatusPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/buttonAuthor">
+
+        <TextView
+            android:id="@+id/textStatus"
+            style="@style/Text.Chess.Status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/turn_white" />
+    </LinearLayout>
+
+    <!-- Доска: вертикальный LinearLayout, строки (LinearLayout) добавляются из MainActivity -->
+    <LinearLayout
+        android:id="@+id/layoutBoard"
+        style="@style/Widget.Chess.Board"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/cd_board"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/panelStatus" />
+
+    <!-- Панель окончания партии: видна (isVisible) только когда игра завершена -->
+    <LinearLayout
+        android:id="@+id/panelGameOver"
+        style="@style/Widget.Chess.Panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_horizontal"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutBoard">
+
+        <TextView
+            android:id="@+id/textGameOver"
+            style="@style/Text.Chess.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/game_over_title" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonNewGame"
+            style="@style/Widget.Chess.Button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:drawableStart="@drawable/ic_restart"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/chess_on_primary"
+            android:text="@string/button_new_game" />
+    </LinearLayout>
+
+    <!-- Панель подсказки: показывается/скрывается кнопкой «Показать подсказку» -->
+    <LinearLayout
+        android:id="@+id/panelHint"
+        style="@style/Widget.Chess.Panel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/panelGameOver">
+
+        <TextView
+            android:id="@+id/textHintTitle"
+            style="@style/Text.Chess.Subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/hint_title" />
+
+        <TextView
+            android:id="@+id/textHint"
+            style="@style/Text.Chess.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/hint_text" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/buttonHint"
+        style="@style/Widget.Chess.Button.Secondary"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_lightbulb"
+        android:drawablePadding="8dp"
+        android:drawableTint="@color/chess_primary"
+        android:text="@string/button_show_hint"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

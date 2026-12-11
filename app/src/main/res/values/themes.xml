@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- [Требование 7] Кастомная тема: свои цвета, цвет StatusBar и NavigationBar -->
+    <style name="Base.Theme.Chess" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/chess_primary</item>
+        <item name="colorOnPrimary">@color/chess_on_primary</item>
+        <item name="colorPrimaryContainer">@color/chess_primary_container</item>
+        <item name="colorSecondary">@color/chess_secondary</item>
+        <item name="colorSurface">@color/chess_surface</item>
+        <item name="colorOnSurface">@color/chess_text</item>
+        <item name="android:windowBackground">@color/chess_background</item>
+        <!-- Цвет строки состояния и панели навигации -->
+        <item name="android:statusBarColor">@color/chess_primary_dark</item>
+        <item name="android:navigationBarColor">@color/chess_primary_dark</item>
+        <!-- Светлые значки на тёмном StatusBar -->
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.Chess" parent="Base.Theme.Chess" />
+</resources>

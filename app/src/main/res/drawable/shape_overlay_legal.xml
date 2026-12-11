@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Допустимый ход: небольшая точка в центре клетки -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="36%"
+    android:insetLeft="36%"
+    android:insetRight="36%"
+    android:insetTop="36%">
+    <shape android:shape="oval">
+        <solid android:color="@color/chess_highlight_legal" />
+    </shape>
+</inset>

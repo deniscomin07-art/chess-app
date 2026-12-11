@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [Требование 6] Повторяющиеся атрибуты вынесены в кастомные стили -->
+<resources>
+
+    <!-- Текст -->
+    <style name="Text.Chess" parent="">
+        <item name="android:textColor">@color/chess_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Text.Chess.Title">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/chess_primary_dark</item>
+    </style>
+
+    <style name="Text.Chess.Status">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="Text.Chess.Body">
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textColor">@color/chess_text</item>
+    </style>
+
+    <style name="Text.Chess.Subtitle">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/chess_primary</item>
+    </style>
+
+    <!-- Панели -->
+    <style name="Widget.Chess.Panel" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/shape_panel</item>
+    </style>
+
+    <style name="Widget.Chess.StatusPanel" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@drawable/shape_status_normal</item>
+    </style>
+
+    <!-- Доска -->
+    <style name="Widget.Chess.Board" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">6dp</item>
+        <item name="android:background">@drawable/shape_board_frame</item>
+    </style>
+
+    <style name="Widget.Chess.BoardRow" parent="">
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <style name="Widget.Chess.Square" parent="">
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/chess_piece_black</item>
+        <item name="android:shadowColor">@color/chess_piece_shadow</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeMaxTextSize">48sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+    </style>
+
+    <!-- Кнопки (AppCompatButton, чтобы работал собственный ShapeDrawable в качестве фона) -->
+    <style name="Widget.Chess.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/chess_on_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+    </style>
+
+    <style name="Widget.Chess.Button.Secondary">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/chess_primary</item>
+    </style>
+
+    <style name="Widget.Chess.IconButton" parent="">
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:tint">@color/chess_primary</item>
+    </style>
+
+    <!-- Аватар -->
+    <style name="Widget.Chess.Avatar" parent="">
+        <item name="android:background">@drawable/shape_avatar_frame</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:scaleType">centerCrop</item>
+    </style>
+</resources>

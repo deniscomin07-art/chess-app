@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Палитра темы -->
+    <color name="chess_primary">#5D4037</color>
+    <color name="chess_primary_dark">#3E2723</color>
+    <color name="chess_primary_container">#EFDCD3</color>
+    <color name="chess_secondary">#2E7D32</color>
+    <color name="chess_background">#FAF3E8</color>
+    <color name="chess_surface">#FFFFFF</color>
+    <color name="chess_on_primary">#FFFFFF</color>
+    <color name="chess_text">#2B1D18</color>
+    <color name="chess_text_secondary">#6D5A52</color>
+
+    <!-- Доска -->
+    <color name="chess_square_light">#F0D9B5</color>
+    <color name="chess_square_dark">#B58863</color>
+    <color name="chess_board_frame">#3E2723</color>
+    <color name="chess_piece_white">#FFFFFF</color>
+    <color name="chess_piece_black">#1B1B1B</color>
+    <color name="chess_piece_shadow">#B3000000</color>
+
+    <!-- Подсветка клеток -->
+    <color name="chess_highlight_selected">#99FFEB3B</color>
+    <color name="chess_highlight_selected_stroke">#F9A825</color>
+    <color name="chess_highlight_legal">#8C2E7D32</color>
+    <color name="chess_highlight_capture">#D32F2F</color>
+    <color name="chess_highlight_check">#99E53935</color>
+    <color name="chess_highlight_last_move">#66FFF176</color>
+
+    <!-- Статус партии -->
+    <color name="chess_status_normal">#3E2723</color>
+    <color name="chess_status_check">#B71C1C</color>
+    <color name="chess_status_gameover">#1B5E20</color>
+    <color name="chess_status_bg_normal">#FFFFFF</color>
+    <color name="chess_status_bg_check">#FFEBEE</color>
+    <color name="chess_status_bg_gameover">#E8F5E9</color>
+
+    <!-- Кнопки -->
+    <color name="chess_button_pressed">#3E2723</color>
+    <color name="chess_button_secondary_pressed">#EFDCD3</color>
+</resources>

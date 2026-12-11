@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Chess">
+
+        <!-- Главный экран (шахматная партия) -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- [Требование 9] Экран автора зарегистрирован внутри <application> -->
+        <activity
+            android:name=".ui.AuthorActivity"
+            android:exported="false"
+            android:label="@string/author_title"
+            android:screenOrientation="portrait" />
+    </application>
+
+</manifest>

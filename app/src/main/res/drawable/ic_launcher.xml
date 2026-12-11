@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Иконка приложения: король на тёмно-коричневом фоне -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M0,0h96v96h-96z" />
+    <group
+        android:scaleX="2.5"
+        android:scaleY="2.5"
+        android:translateX="18"
+        android:translateY="18">
+        <path
+            android:fillColor="#F0D9B5"
+            android:pathData="M11,1h2v2h2v2h-2v2h-2V5H9V3h2zM8.5,8h7l1.5,9H7zM6,18h12v3H6z" />
+    </group>
+</vector>

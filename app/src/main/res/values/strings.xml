@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [Требование 6] Все тексты приложения вынесены сюда -->
+<resources>
+    <string name="app_name">Шахматы</string>
+    <string name="main_title">Шахматы</string>
+
+    <!-- Статус партии -->
+    <string name="turn_white">Ход белых</string>
+    <string name="turn_black">Ход чёрных</string>
+    <string name="check_white">Шах! Ход белых</string>
+    <string name="check_black">Шах! Ход чёрных</string>
+    <string name="checkmate_white_wins">Мат! Победили белые</string>
+    <string name="checkmate_black_wins">Мат! Победили чёрные</string>
+    <string name="stalemate">Пат! Ничья</string>
+    <string name="draw_insufficient">Ничья: недостаточно материала для мата</string>
+    <string name="draw_fifty">Ничья: правило 50 ходов</string>
+
+    <!-- Панель окончания партии и кнопки -->
+    <string name="game_over_title">Партия окончена</string>
+    <string name="button_new_game">Новая игра</string>
+    <string name="button_show_hint">Показать подсказку</string>
+    <string name="button_hide_hint">Скрыть подсказку</string>
+
+    <!-- Подсказка -->
+    <string name="hint_title">Как играть</string>
+    <string name="hint_text">Нажмите на свою фигуру, чтобы увидеть доступные ходы: точка — обычный ход, красная рамка — взятие. Нажмите на подсвеченную клетку, чтобы сходить. Пешка, дошедшая до последней горизонтали, превращается в ферзя. Рокировка — ход королём на две клетки.</string>
+
+    <!-- Описания для доступности -->
+    <string name="cd_author_button">Об авторе</string>
+    <string name="cd_restart_button">Начать заново</string>
+    <string name="cd_avatar">Фотография автора</string>
+    <string name="cd_board">Шахматная доска</string>
+
+    <!-- Символы фигур (Unicode); FE0E — текстовое представление, чтобы пешка не превращалась в эмодзи -->
+    <string name="piece_king">&#9818;&#xFE0E;</string>
+    <string name="piece_queen">&#9819;&#xFE0E;</string>
+    <string name="piece_rook">&#9820;&#xFE0E;</string>
+    <string name="piece_bishop">&#9821;&#xFE0E;</string>
+    <string name="piece_knight">&#9822;&#xFE0E;</string>
+    <string name="piece_pawn">&#9823;&#xFE0E;</string>
+
+    <!-- Экран автора -->
+    <string name="author_title">Об авторе</string>
+    <string name="author_info">Индивидуальный проект на тему «Шахматы» по дисциплине «МДК.01.03. Разработка мобильных приложений». Проект подготовил студент Коминцев Денис Владимирович группы 402-ИС-23. Руководитель проекта %s</string>
+    <!-- ФИО руководителя проекта -->
+    <string name="supervisor_name">Кусков Федор Витальевич</string>
+    <string name="button_back">Назад</string>
+</resources>
